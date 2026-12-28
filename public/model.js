@@ -22,3 +22,45 @@ function corpus(data){
  return {groups,duplicates,orphans,rows:[...groups.values()].flat()}
 }
 if(typeof module!=='undefined')module.exports=corpus
+
+function importar(raw,ext='txt',source='Local'){
+ const t=raw.replace(/^\uFEFF/,'').trim()
+ if(!t)throw Error('O conteúdo está vazio.')
+ if(ext==='json'){
+  const obj=JSON.parse(t),arr=obj.comentarios??obj.comments??obj
+  if(!Array.isArray(arr))throw Error('O JSON precisa conter uma lista de comentários.')
+  return arr.map((c,i)=>({...c,videoId:c.videoId||obj.id||source,id:c.id||'L'+(i+1),idPai:c.idPai??c.parentId??(c.parent==='root'?'':c.parent??'')}))
+ }
+ if(ext==='txt')return t.split(/\r?\n/).filter(l=>l.trim()).map((texto,i)=>({texto,videoId:source,id:'L'+(i+1)}))
+ const head=t.split(/[\r\n]/,1)[0],sep=['\t',';',','].sort((a,b)=>head.split(b).length-head.split(a).length)[0]
+ const rows=[]
+ let row=[],field='',quoted=false,cols
+ function finish(){
+  if(row.some(x=>x.trim())){
+   if(!cols){
+    cols=row.map(v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,''))
+    if(!cols.some(k=>['text','texto','comentario','comment','textdisplay','textoriginal','conteudo'].includes(k)))throw Error('Inclua uma coluna Texto, Comentário ou Text no cabeçalho.')
+   }else{
+    if(row.length!==cols.length)throw Error('Quantidade de colunas diferente no registro '+(rows.length+1)+'. Confira as aspas e o separador.')
+    const get=(...names)=>{for(const n of names){const j=cols.indexOf(n);if(j>=0)return row[j]}return ''}
+    const texto=get('texto','text','comentario','comment','textdisplay','textoriginal','conteudo')
+    if(!texto.trim())throw Error('Texto vazio no registro '+(rows.length+1))
+    rows.push({texto,videoId:get('videoid','iddovideo','video')||source,id:get('id','iddocomentario','commentid')||'L'+(rows.length+1),idPai:get('idpai','parentid','respondea'),codigo:get('codigo','code'),memo:get('nota','memo'),autor:get('autor','author','participante'),publicado:get('publicadoemutc','publicado','published','publishedat'),tipo:get('tipo','type'),curtidas:get('curtidas','likes')})
+   }
+  }
+  row=[]
+ }
+ for(let i=0;i<t.length;i++){
+  const ch=t[i]
+  if(ch==='"'&&quoted&&t[i+1]==='"'){field+='"';i++}
+  else if(ch==='"'&&(quoted||field===''))quoted=!quoted
+  else if(!quoted&&(ch===sep||ch==='\n'||ch==='\r')){
+   row.push(field);field=''
+   if(ch!==sep){finish();if(ch==='\r'&&t[i+1]==='\n')i++}
+  }else field+=ch
+ }
+ if(quoted)throw Error('Há uma célula com aspas abertas no arquivo.')
+ row.push(field);finish()
+ return rows
+}
+if(typeof module!=='undefined')module.exports.importar=importar

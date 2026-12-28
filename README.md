@@ -1,14 +1,14 @@
 # Extrator e Analisador Qualitativo de Comentários do YouTube
 
-Fábio Bispo dos Santos · versão experimental 0.1.1
+Fábio Bispo dos Santos · versão experimental 0.2.0
 
 ## Teste no Windows
 
 Extraia todo o ZIP. Para testar sem instalação, abra public/Inicio.html no Chrome ou Edge. Para instalar a versão local, execute Instalar.cmd. Ele copia o HTML e os avisos para %LOCALAPPDATA%\ExtratorQualitativoYT e cria um atalho na área de trabalho. Para remover, exclua apenas o atalho e essa pasta. Mantenha seus projetos em outra pasta.
 
-1. Em Reportagens, clique em “Ver exemplo com dados fictícios”. Clique em “Analisar todos os comentários”. Experimente uma busca, registre um código e escreva uma nota.
-2. Salve o projeto JSON e confira o arquivo em Downloads antes de fechar. Para retomar, abra o JSON em Análise qualitativa. Salve cada etapa separadamente. A análise guarda as mensagens normalizadas e anotações. Mantenha o projeto original para preservar todos os campos e filtros.
-3. Para coleta real, informe sua própria chave da YouTube Data API v3 na ferramenta em uso. Evite lembrar a chave em computador compartilhado. Pesquise, selecione vídeos e envie os selecionados ao extrator. Confira os links antes de extrair. Os links substituem a lista anterior. A chave não é transferida entre abas.
+1. Na tela inicial Vozes, clique em “Abrir exemplo” ou cole comentários e clique em “Analisar textos”. CSV, TXT, TSV e JSON funcionam sem chave. Experimente uma busca, registre um código e escreva uma nota.
+2. Salve o projeto JSON e confira o arquivo em Downloads antes de fechar. Para retomar, abra o JSON em Escolher arquivo. Salve cada etapa separadamente. A análise guarda as mensagens normalizadas e anotações. Mantenha o projeto original para preservar todos os campos e filtros.
+3. Em Coleta online, para coleta automática, informe sua própria chave da YouTube Data API v3 na ferramenta em uso. Evite lembrar a chave em computador compartilhado. Pesquise, selecione vídeos e envie os selecionados ao extrator. Confira os links antes de extrair. Os links substituem a lista anterior. A chave não é transferida entre abas.
 4. Cada envio à análise substitui o conjunto anterior. A busca mostra conversas completas e não limita o CSV. O CSV usa UTF-8, ponto e vírgula e cabeçalhos. No labiia_quali, selecione Texto como conteúdo e confira ID e Responde a como metadados. A importação nesse software ainda precisa ser testada.
 
 ## Uso e privacidade
@@ -25,4 +25,4 @@ A interface desktop usa React e TypeScript dentro do Tauri 2 com inicialização
 
 O conjunto integrado é oferecido sob EUPL-1.2, sem garantia, conforme LICENSE. Os componentes originais de https://github.com/FabioBispodossantos/extrator-comentarios-youtube e https://github.com/FabioBispodossantos/pesquisa-reportagens-youtube mantêm os avisos MIT anexos. Alterações incluem comunicação entre abas, normalização e codificação manual. Referência arquitetural independente em https://github.com/cardososampaio/labiia_quali_magnolia. Sem afiliação ao projeto ou ao YouTube.
 
-SANTOS, Fábio Bispo dos. Extrator e Analisador Qualitativo de Comentários do YouTube. Versão 0.1.1. Software, 2026. Consulte CITATION.cff. Não há DOI ou registro oficial atribuído neste pacote.
+SANTOS, Fábio Bispo dos. Extrator e Analisador Qualitativo de Comentários do YouTube. Versão 0.2.0. Software, 2026. Consulte CITATION.cff. Não há DOI ou registro oficial atribuído neste pacote.

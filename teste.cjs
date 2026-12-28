@@ -29,3 +29,12 @@ for(const i of [0,1]){
 }
 assert.equal(require('./src-tauri/tauri.conf.json').bundle.publisher,'Fábio Bispo dos Santos')
 console.log('OK: 4 destinos nas duas abas, modo desktop e navegador, fornecedor')
+const parse=model.importar
+const csv='ID do vídeo;Vídeo;ID do comentário;Responde a;Texto\r\nv;Tema;1;;"a;b\nC"\r\nv;Tema;2;1;"sim ""oi"""'
+assert.equal(model(parse(csv,'csv')).groups.size,1)
+assert.equal(parse(csv,'csv')[1].texto,'sim "oi"')
+assert.equal(parse('Comentário\tID\nola\t2','tsv')[0].id,'2')
+assert.equal(parse('a\n\nb').length,2)
+assert.equal(parse('{"comentarios":[{"text":"olá"}]}','json')[0].text,'olá')
+assert.throws(()=>parse('id;nome\na;b','csv'))
+assert.throws(()=>parse('texto;id\n"ab;1','csv'))
