@@ -15,8 +15,15 @@
 <div role=alert id=err></div>
 <div class="panel sample"><div><b>Primeira vez por aqui?</b><small>Explore um debate fictício sobre educação digital com comentários e respostas.</small></div><button id=demo>Abrir exemplo →</button></div>
 <details><summary>Como organizar a planilha e usar o labiia_quali</summary><p>Para CSV ou TSV, nomeie a coluna dos comentários como Texto. Para preservar as conversas, use também ID, Responde a e ID do vídeo. No Excel, você pode copiar a tabela com a primeira linha e colar acima. Em Minha análise, use “CSV para labiia_quali” e importe o arquivo no outro programa, escolhendo Texto como conteúdo.</p></details>
-<p class=note>Processamento local · Fábio Bispo dos Santos · Teste privado 0.2.0<br>A coleta automática de novos vídeos e comentários usa a API do YouTube e fica em Coleta online.</p></section>
-<dialog id=options><h2>Coleta online</h2><p>Para buscar vídeos ou extrair comentários de um link, a API oficial exige credenciais. Se já tem os dados, volte ao início e use a análise local.</p><div class=row><button id=searchOnline class=primary>Buscar vídeos</button><button id=linksOnline>Usar links</button><button id=back>Voltar</button></div></dialog>
+<p class=note>Processamento local · Fábio Bispo dos Santos · Teste privado 0.2.1<br>A coleta automática de novos vídeos e comentários usa a API do YouTube e fica em Coleta online.</p></section>
+<dialog id=options><h2>Coleta online</h2><p>Para buscar vídeos ou extrair comentários de um link, a API oficial exige credenciais. Se já tem os dados, volte ao início e use a análise local.</p><div class=row><button id=searchOnline class=primary>Buscar vídeos</button><button id=linksOnline>Usar links</button><button id=tutorial>▶ Como criar a chave · 1 min 03 s</button><button id=back>Voltar</button></div></dialog>
+<dialog id="lesson" aria-labelledby="lessonName" style="width:900px;max-width:96vw;max-height:94vh;padding:16px">
+<div class="row" style="justify-content:space-between;margin-bottom:10px"><b id="lessonName">Como criar a chave do YouTube</b><button id="closeLesson">Fechar ×</button></div>
+<video id="movie" aria-label="Guia visual sem áudio, com sete etapas" controls playsinline preload="metadata" style="width:100%;max-height:51vh;display:block;background:#102f44;border-radius:9px" src="VIDEO_DATA"></video>
+<div class="row" style="margin:10px 0"><button id="beforeStep">← Anterior</button><select id="chapter" aria-label="Escolha uma etapa" style="flex:1;min-width:145px;padding:10px;border-radius:8px;font:inherit"></select><button id="afterStep">Próxima →</button></div>
+<div id="caption" style="font-size:14px;padding:12px;background:#e8f5f1;border-radius:9px"></div>
+<div class="row" style="margin-top:10px"><button id="toKey" class="primary">Ir ao campo da chave</button><small>Vídeo sem áudio · Telas ilustrativas · 1 min 03 s</small></div>
+</dialog>
 <iframe hidden title="Pesquisa de reportagens"></iframe><iframe hidden title="Extrator"></iframe>
 <main hidden><div class=tag>Minha análise</div><h1 id=name></h1><div id=stats></div>
 <div class=row><button class=primary id=save>Salvar projeto</button><button id=csv>CSV para labiia_quali</button><button id=newFile>Outro arquivo</button></div>
@@ -26,6 +33,44 @@
 <script src="nucleo.js"></script><script src="model.js"></script>
 <script>
 const el=id=>document.getElementById(id),frames=[...document.querySelectorAll('iframe')],tabs=['online','extract','resume','start'].map(el)
+const steps=GUIDE_STEPS,lesson=el('lesson'),movie=el('movie'),chapter=el('chapter')
+let entry=0,optionsReturn=false
+steps.forEach(([title],i)=>chapter.add(new Option((i+1)+' • '+title,i)))
+function renderStep(i){
+ chapter.selectedIndex=i
+ el('beforeStep').disabled=i===0
+ el('afterStep').disabled=i===steps.length-1
+ const [,a,b,,,,hint]=steps[i]
+ el('caption').textContent=[a,b,hint].join(' ')
+}
+function gotoStep(i){
+ movie.pause()
+ renderStep(i)
+ if(!movie.error)movie.currentTime=i*9
+}
+movie.ontimeupdate=()=>{if(!movie.error)renderStep(Math.min(6,Math.floor(movie.currentTime/9)))}
+chapter.onchange=()=>gotoStep(chapter.selectedIndex)
+el('beforeStep').onclick=()=>gotoStep(Math.max(0,chapter.selectedIndex-1))
+el('afterStep').onclick=()=>gotoStep(Math.min(6,chapter.selectedIndex+1))
+function openLesson(index){
+ entry=index;optionsReturn=el('options').open
+ if(optionsReturn)el('options').close()
+ lesson.showModal()
+ if(movie.ended)movie.currentTime=0
+ renderStep(Math.min(6,Math.floor(movie.currentTime/9)))
+ movie.play().catch(()=>{})
+}
+lesson.onclose=()=>{movie.pause();if(optionsReturn)el('options').showModal()}
+el('closeLesson').onclick=()=>lesson.close()
+el('tutorial').onclick=()=>openLesson(0)
+el('toKey').onclick=()=>{
+ optionsReturn=false;lesson.close();show(entry)
+ frames[entry].contentWindow.postMessage({kind:'focusKey'},'*')
+}
+window.addEventListener('message',e=>{
+ const index=frames.findIndex(f=>f.contentWindow===e.source)
+ if(index>=0&&e.data?.kind==='tutorial'&&!lesson.open)openLesson(index)
+})
 function show(n){
  ;[...frames,document.querySelector('main'),el('home')].forEach((a,i)=>{a.hidden=i!==n;tabs[i].classList.toggle('active',i===n)})
  el('extract').hidden=n>1
