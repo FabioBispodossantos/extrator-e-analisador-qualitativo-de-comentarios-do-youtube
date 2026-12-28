@@ -1,0 +1,35 @@
+VOZES 0.3.0 | Teste local para Windows x64
+
+1. Extraia a pasta inteira. Não abra o CMD diretamente de dentro do ZIP.
+2. Abra Iniciar.cmd. Na primeira vez, cole a chave da YouTube Data API v3
+   no campo oculto e pressione Enter. Não cole a chave no chat.
+3. Mantenha a janela aberta. Use http://127.0.0.1:47831/ no Edge ou Chrome.
+   O navegador padrão abre automaticamente. Não é preciso instalar o Node.
+4. Digite o assunto, confira as datas dos vídeos e clique em Pesquisar.
+   Selecione os vídeos e clique em Extrair e analisar. Use Salvar projeto.
+5. Para encerrar, pressione Ctrl+C na janela do servidor. Para mudar a chave,
+   pare o servidor e execute Trocar-chave.cmd. Se a tela acusar erro,
+   confira a ativação da API no projeto e as restrições no Google Cloud.
+
+O servidor aceita apenas o próprio computador. Não exponha a porta à rede.
+A chave fica em %LOCALAPPDATA%\VozesServidor\chave.dpapi, protegida pelo
+perfil Windows. Quem tiver acesso ao mesmo perfil pode usar essa chave.
+A proteção não substitui o controle de acesso ao computador. Para esquecer
+a chave, encerre o programa e remova somente chave.dpapi. Para revogá-la,
+use o Google Cloud. Não envie a pasta de dados a terceiros.
+
+A busca retorna até 25 vídeos. O intervalo é inclusivo, em UTC, para a data
+dos vídeos. Os comentários e respostas são amostrados, sem filtro de data.
+Os limites de 100, 500 ou 1.000 incluem respostas e podem cortar conversas.
+O projeto JSON contém os dados e metadados da coleta. Guarde-o em local seguro.
+O servidor grava apenas contagens de uso no banco uso.sqlite. A chave vai
+ao Google nos pedidos do servidor. Sem telemetria de pesquisa no Vozes.
+Os limites locais padrão são 90 pesquisas e 9.000 chamadas de comentários
+por dia do Pacífico, com 60 chamadas por vídeo e 30 pedidos por minuto.
+São limites preventivos. O Google considera todos os usos do projeto.
+A opção avançada de chave própria é independente e não entra nesses saldos.
+
+Para pesquisa em outros computadores, será necessária uma instalação
+central com autenticação e HTTPS. Este pacote serve somente para teste local.
+Use uma conta Windows confiável e uma chave restrita à YouTube Data API v3.
+O servidor usa Node.js, distribuído com a licença anexa.

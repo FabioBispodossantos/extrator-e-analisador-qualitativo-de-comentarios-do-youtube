@@ -4,6 +4,22 @@ const {pathToFileURL}=require('node:url')
 ;(async()=>{
  const b=await chromium.launch({channel:'msedge',headless:true})
  try{
+ const gateway=require('./servidor/teste.cjs')()
+ await new Promise(ok=>gateway.listen(47831,'127.0.0.1',ok))
+ try{
+  const pilot=await b.newPage()
+  await pilot.goto('http://127.0.0.1:47831/')
+  await pilot.fill('#subject','educação')
+  await pilot.fill('#from','2025-01-01')
+  await pilot.fill('#to','2025-12-31')
+  await pilot.click('#findBtn')
+  await pilot.waitForSelector('#choices input:checked',{timeout:6000})
+  await pilot.click('#collect')
+  await pilot.waitForSelector('article.reply',{timeout:6000})
+  assert.equal(await pilot.locator('article').count(),2)
+  assert.match(await pilot.textContent('#report'),/Escola e cidadania/)
+  await pilot.close()
+ }finally{gateway.closeAllConnections();gateway.close()}
  const page=await b.newPage()
  page.setDefaultTimeout(7000)
  page.on('pageerror',e=>console.error(e.message))

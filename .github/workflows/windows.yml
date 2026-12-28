@@ -17,6 +17,29 @@ jobs:
       - run: npm test
       - run: npm install --no-save playwright-core@1.55.0
       - run: node interface.cjs
+      - run: node servidor/teste.cjs
+      - name: Pacote local do administrador
+        shell: pwsh
+        run: |
+          mkdir pacote
+          Copy-Item servidor/voz.cjs,servidor/*.cmd,servidor/LEIA-ME.txt,public/Inicio.html,public/nucleo.js,LICENSE,MIT*.txt pacote/
+          $runtime = (Get-Command node.exe).Source
+          Copy-Item $runtime pacote/node.exe
+          $version = node -v
+          Invoke-WebRequest "https://raw.githubusercontent.com/nodejs/node/$version/LICENSE" -OutFile pacote/LICENCA-NODE.txt
+          $env:YOUTUBE_API_KEY = 'teste-local-sem-credencial-de-producao'
+          $env:LOCALAPPDATA = $env:RUNNER_TEMP
+          $p = Start-Process -FilePath "$pwd/pacote/node.exe" -ArgumentList "$pwd/pacote/voz.cjs" -PassThru
+          try {
+            Start-Sleep 3
+            $page = Invoke-WebRequest 'http://127.0.0.1:47831/'
+            if ($page.Content -notmatch 'Extrair e analisar' -or $page.Content.Contains($env:YOUTUBE_API_KEY)) { throw 'Pacote inválido' }
+          } finally { if (!$p.HasExited) { Stop-Process -Id $p.Id } }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Vozes-Servidor-Local
+          path: pacote/
+          if-no-files-found: error
       - run: npx tauri icon marca.svg
       - run: npm run desktop
       - name: Verify publisher
