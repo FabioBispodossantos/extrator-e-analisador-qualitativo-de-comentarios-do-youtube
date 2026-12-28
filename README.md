@@ -1,6 +1,6 @@
 # Extrator e Analisador Qualitativo de Comentários do YouTube
 
-Fábio Bispo dos Santos · versão experimental 0.1.0
+Fábio Bispo dos Santos · versão experimental 0.1.1
 
 ## Teste no Windows
 
@@ -25,4 +25,4 @@ A interface desktop usa React e TypeScript dentro do Tauri 2 com inicialização
 
 O conjunto integrado é oferecido sob EUPL-1.2, sem garantia, conforme LICENSE. Os componentes originais de https://github.com/FabioBispodossantos/extrator-comentarios-youtube e https://github.com/FabioBispodossantos/pesquisa-reportagens-youtube mantêm os avisos MIT anexos. Alterações incluem comunicação entre abas, normalização e codificação manual. Referência arquitetural independente em https://github.com/cardososampaio/labiia_quali_magnolia. Sem afiliação ao projeto ou ao YouTube.
 
-SANTOS, Fábio Bispo dos. Extrator e Analisador Qualitativo de Comentários do YouTube. Versão 0.1.0. Software, 2026. Consulte CITATION.cff. Não há DOI ou registro oficial atribuído neste pacote.
+SANTOS, Fábio Bispo dos. Extrator e Analisador Qualitativo de Comentários do YouTube. Versão 0.1.1. Software, 2026. Consulte CITATION.cff. Não há DOI ou registro oficial atribuído neste pacote.

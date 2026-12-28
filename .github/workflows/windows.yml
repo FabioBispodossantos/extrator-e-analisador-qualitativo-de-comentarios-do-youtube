@@ -17,6 +17,13 @@ jobs:
       - run: npm test
       - run: npx tauri icon marca.svg
       - run: npm run desktop
+      - name: Verify publisher
+        shell: pwsh
+        run: |
+          $app = Get-Item src-tauri/target/release/extrator-qualitativo.exe
+          $setup = Get-Item src-tauri/target/release/bundle/nsis/*setup.exe
+          Write-Host "Company:" $app.VersionInfo.CompanyName "Installer:" $setup.VersionInfo.CompanyName
+          if ($app.VersionInfo.CompanyName -ne 'Fábio Bispo dos Santos') { throw 'Publisher mismatch' }
       - uses: actions/upload-artifact@v4
         with:
           name: Extrator-Windows-x64
