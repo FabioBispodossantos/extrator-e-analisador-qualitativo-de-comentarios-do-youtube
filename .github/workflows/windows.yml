@@ -1,0 +1,24 @@
+name: Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install
+      - run: npm test
+      - run: npx tauri icon marca.svg
+      - run: npm run desktop
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Extrator-Windows-x64
+          path: src-tauri/target/release/bundle/nsis/*setup.exe
+          if-no-files-found: error

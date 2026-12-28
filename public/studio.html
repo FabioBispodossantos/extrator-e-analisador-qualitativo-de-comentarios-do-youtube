@@ -1,0 +1,55 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Extrator e Analisador Qualitativo de Comentários do YouTube</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui;color:#193450;background:#eef3f6}nav,header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 3%;background:#102b42;color:white}nav b{margin-right:auto}button,input,textarea{padding:10px 13px;font:inherit;border-radius:7px;border:1px solid #cad8e1}button{background:#066c69;color:white;cursor:pointer;border:0}nav button{background:#26465e}button.active,button:hover{background:#097f78}iframe{width:100%;height:calc(100vh - 75px);border:0}main{max-width:1100px;margin:auto;padding:20px}article,details{background:white;border-radius:10px;padding:18px;margin:12px 0}article p{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#41617c}textarea{width:65%;vertical-align:middle}article input{width:32%}header{border-radius:10px}#query{flex:1}summary{cursor:pointer}h1{font-size:24px}#stats{margin:15px 0;font-weight:600}#cards article.reply{margin-left:4%;border-left:4px solid #348a87}
+</style>
+<nav><b>YT • Pesquisa qualitativa</b><button class="active">1　Reportagens</button><button>2　Extrator</button><button>3　Análise qualitativa</button></nav>
+<iframe title="Pesquisa de reportagens"></iframe><iframe hidden title="Extrator"></iframe>
+<main hidden><h1>Conversas e codificação</h1>
+<details open><summary>Importar ou retomar uma análise</summary><p>Envie comentários das abas anteriores ou abra um JSON dos dois programas. Salve antes de sair. O projeto contém dados originais e anotações privadas.</p><input type=file id=file accept=".json"><button id=save>Salvar projeto JSON</button> <button id=csv>CSV para análise</button><p>O CSV mascara autores e contatos no texto. Revise os trechos, códigos e notas antes de compartilhar. Os pseudônimos valem para este arquivo.</p></details>
+<header><input id=query placeholder="Buscar termo, código ou vídeo" aria-label="Busca"><button id=prev>Anterior</button><span id=page></span><button id=next>Próxima</button></header>
+<div id=stats></div><div id=cards></div><small>Fábio Bispo dos Santos · 0.1.0 · EUPL-1.2 · Programa independente, sem vínculo oficial com o YouTube.</small></main>
+<script src="nucleo.js"></script><script src="model.js"></script>
+<script>
+const el=id=>document.getElementById(id),frames=[...document.querySelectorAll('iframe')],tabs=[...document.querySelectorAll('nav button')]
+function show(n){[...frames,document.querySelector('main')].forEach((a,i)=>{a.hidden=i!==n;tabs[i].classList.toggle('active',i===n)})}
+tabs.forEach((b,i)=>b.onclick=()=>show(i))
+let db=corpus([]),offset=0,hits=[],dirty=false
+function loadRows(rows){
+ try{const next=corpus(rows);if(!next.rows.length)return alert('Nenhum comentário disponível.')
+ if(dirty&&!confirm('Substituir anotações não salvas?'))return
+ db=next;dirty=false;el('query').value='';filter();show(2)}catch(e){alert(e.message)}
+}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
+window.addEventListener('message',e=>{
+ if(!frames.some(f=>e.source===f.contentWindow))return
+ if(e.data?.kind==='links'&&e.source===frames[0].contentWindow){
+ if(!e.data.ids.length)return alert('Selecione pelo menos um vídeo.')
+ frames[1].contentWindow.postMessage({kind:'links',ids:e.data.ids},'*');show(1)}
+ if(e.data?.kind==='rows')loadRows(e.data.rows)
+})
+el('file').onchange=async e=>{try{const j=JSON.parse((await e.target.files[0].text()).replace(/^\uFEFF/,''));loadRows(j.comentarios??j)}catch{alert('Não foi possível ler esse JSON.')}e.target.value=''}
+function filter(){offset=0;const q=el('query').value.toLowerCase().trim()
+ hits=[...db.groups.values()].filter(g=>!q||g.some(c=>[c.texto,c.codigo,c.videoId,c.memo].some(x=>x.toLowerCase().includes(q)))).flat();draw()}
+function draw(){
+ el('stats').textContent=db.rows.length+' mensagens • '+db.groups.size+' conversas • '+db.duplicates+' duplicatas removidas • '+db.orphans+' respostas sem origem • '+hits.length+' mensagens nas conversas selecionadas'
+ el('page').textContent=(hits.length?offset/30+1:0)+' / '+Math.ceil(hits.length/30)
+ el('prev').disabled=!offset;el('next').disabled=offset+30>=hits.length
+ el('cards').replaceChildren()
+ hits.slice(offset,offset+30).forEach(c=>{
+ const a=document.createElement('article');a.className=c.idPai?'reply':''
+ a.innerHTML='<small></small><p></p><input aria-label="Código" placeholder="Código temático"> <textarea aria-label="Nota" placeholder="Nota interpretativa"></textarea>'
+ a.children[0].textContent=[c.videoId,c.idPai?'↳ Responde a '+c.idPai:'Principal',c.id,c.publicado].join(' · ')
+ a.children[1].textContent=c.texto
+ ;['codigo','memo'].forEach((k,i)=>{let w=a.children[i+2];w.value=c[k];w.oninput=()=>{c[k]=w.value;dirty=true}})
+ el('cards').append(a)})}
+el('query').oninput=filter;el('prev').onclick=()=>{offset-=30;draw()};el('next').onclick=()=>{offset+=30;draw()}
+function download(name,s){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:name.endsWith('csv')?'text/csv':'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+el('save').onclick=()=>{if(db.rows.length){download('analise.json',JSON.stringify({versao:1,comentarios:db.rows}));dirty=false}}
+el('csv').onclick=()=>{
+ if(!db.rows.length)return
+ const base=db.rows.map(c=>({...c,id:JSON.stringify([c.videoId,c.id]),idPai:c.idPai?JSON.stringify([c.videoId,c.idPai]):''}))
+ const rows=PesquisaYT.pseudonimizar(base).map((c,i)=>({...c,codigo:base[i].codigo,memo:base[i].memo,orfao:!!base[i].idPai&&!c.idPai}))
+ download('corpus.csv',PesquisaYT.csv(rows,[['videoId','Vídeo'],['id','ID'],['idPai','Responde a'],['orfao','Sem origem'],['autor','Participante'],['texto','Texto'],['publicado','Publicado'],['codigo','Código'],['memo','Nota']]))}
+filter()
+/*FRAMES*/
+</script></html>

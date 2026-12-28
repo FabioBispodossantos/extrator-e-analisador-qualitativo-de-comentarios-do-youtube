@@ -1,0 +1,13 @@
+const model=require('./public/model.js'),p=require('./public/nucleo.js'),assert=require('node:assert/strict')
+const a={videoId:'v',id:'1',text:'Olá; "mundo" 😃',author:'A'},b={videoId:'v',id:'2',texto:'Resposta',idPai:'1'}
+const d=model([b,a,a])
+assert.equal(d.duplicates,1);assert.equal(d.groups.size,1);assert.equal(d.rows[0].id,'1');assert.equal(model([b]).orphans,1)
+assert.equal(model([{...b,idPai:null,parentId:'1'},a]).orphans,0)
+assert.throws(()=>model([a,{...a,text:'outra'}]))
+assert.equal(model([{...a,videoId:'x'},a]).groups.size,2)
+const rows=p.pseudonimizar(d.rows);assert.equal(rows[1].idPai,rows[0].id)
+assert.match(p.csv(rows,[['texto','Texto']]),/Olá; ""mundo"" 😃/)
+assert.equal(model(JSON.parse(JSON.stringify(d.rows))).rows.length,2)
+const large=model(Array.from({length:347336},(_,i)=>({videoId:'x',id:String(i),text:'Exemplo',parentId:i%4?String(i-i%4):''})))
+assert.equal(large.groups.size,86834);assert.equal(large.orphans,0)
+console.log('OK • 347336 mensagens sintéticas • 86834 conversas')
