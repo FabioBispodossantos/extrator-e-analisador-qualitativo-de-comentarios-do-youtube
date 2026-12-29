@@ -5,7 +5,10 @@ authors:
   - family-names: "Santos"
     given-names: "Fábio Bispo dos"
     orcid: "https://orcid.org/0009-0002-4879-0876"
+    affiliation: "Escola Nacional de Administração Pública (Enap)"
 version: "0.9.1"
+date-released: "2026-12-29"
+doi: "10.5281/zenodo.25731122"
 type: software
 license: EUPL-1.2
 repository-code: "https://github.com/FabioBispodossantos/extrator-e-analisador-qualitativo-de-comentarios-do-youtube"

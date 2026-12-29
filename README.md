@@ -7,7 +7,7 @@
 ![Último commit](https://img.shields.io/github/last-commit/FabioBispodossantos/extrator-e-analisador-qualitativo-de-comentarios-do-youtube?label=Atualiza%C3%A7%C3%A3o)
 [![Licença](https://img.shields.io/badge/Licen%C3%A7a-EUPL--1.2-087064)](LICENSE)
 
-**[Baixar o Vozes](https://github.com/FabioBispodossantos/extrator-e-analisador-qualitativo-de-comentarios-do-youtube/releases/latest)** · [Como citar](CITATION.cff) · DOI: consulte o registro no Zenodo.
+**[Baixar o Vozes](https://github.com/FabioBispodossantos/extrator-e-analisador-qualitativo-de-comentarios-do-youtube/releases/latest)** · [Como citar](CITATION.cff) · DOI: [10.5281/zenodo.25731122](https://doi.org/10.5281/zenodo.25731122)
 
 O contador soma downloads de arquivos anexados às versões. Uma pessoa pode baixar vários arquivos. Os indicadores têm atualização periódica.
 
@@ -55,7 +55,7 @@ A interface desktop usa React e TypeScript dentro do Tauri 2 com inicialização
 
 O conjunto integrado é oferecido sob EUPL-1.2, sem garantia, conforme LICENSE. Os componentes originais de https://github.com/FabioBispodossantos/extrator-comentarios-youtube e https://github.com/FabioBispodossantos/pesquisa-reportagens-youtube mantêm os avisos MIT anexos. Alterações incluem comunicação entre abas, normalização e codificação manual. Referência arquitetural independente em https://github.com/cardososampaio/labiia_quali_magnolia. Sem afiliação ao projeto ou ao YouTube.
 
-SANTOS, Fábio Bispo dos. **Vozes**: Extrator e Analisador Qualitativo de Comentários do YouTube. Versão 0.9.1. Software, 2026. Consulte CITATION.cff. O DOI consta no registro do Zenodo.
+SANTOS, Fábio Bispo dos. **Vozes**: Extrator e Analisador Qualitativo de Comentários do YouTube. Versão 0.9.1. [S. l.]: Zenodo, 2026. Software. DOI: [10.5281/zenodo.25731122](https://doi.org/10.5281/zenodo.25731122). Para citar todas as versões: [10.5281/zenodo.25731121](https://doi.org/10.5281/zenodo.25731121).
 
 ## Guia visual da chave
 
