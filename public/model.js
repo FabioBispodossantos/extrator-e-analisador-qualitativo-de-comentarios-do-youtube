@@ -45,7 +45,7 @@ function importar(raw,ext='txt',source='Local'){
     const get=(...names)=>{for(const n of names){const j=cols.indexOf(n);if(j>=0)return row[j]}return ''}
     const texto=get('texto','text','comentario','comment','textdisplay','textoriginal','conteudo')
     if(!texto.trim()&&!get('id','iddocomentario','commentid'))throw Error('Texto vazio no registro '+(rows.length+1))
-    rows.push({texto,videoId:get('videoid','iddovideo','video')||source,id:get('id','iddocomentario','commentid')||'L'+(rows.length+1),idPai:get('idpai','parentid','respondea'),codigo:get('codigo','code'),memo:get('nota','memo'),autor:get('autor','author','participante'),publicado:get('publicadoemutc','publicado','published','publishedat','datadocomentario'),tipo:get('tipo','type'),curtidas:get('curtidas','likes'),titulo:get('titulo','videotitle','titulodovideo')||(get('iddovideo')&&get('video')),canal:get('canal'),caso:get('casoderepercussao','caso'),grupo:get('grupo')})
+    rows.push({texto,videoId:get('videoid','iddovideo','video')||source,id:get('id','iddocomentario','commentid')||'L'+(rows.length+1),idPai:get('idpai','parentid','respondea'),codigo:get('codigo','code'),memo:get('nota','memo'),autor:get('autor','author','participante','username','usuario','ownerusername'),publicado:get('publicadoemutc','publicado','published','publishedat','datadocomentario','timestamp'),tipo:get('tipo','type'),curtidas:get('curtidas','likes','likecount','likescount'),titulo:get('titulo','videotitle','titulodovideo')||(get('iddovideo')&&get('video')),canal:get('canal'),caso:get('casoderepercussao','caso'),grupo:get('grupo')})
    }
   }
   row=[]

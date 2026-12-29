@@ -64,7 +64,7 @@ const Conteudo=(()=>{
  const uteis=()=>algumaTriagem()?db.rows.filter((r,i)=>!fora(i)):db.rows
  const rowDe=a=>{const x=idx(),i=x.porChave.get(a.k)??x.porId.get(a.id);return i===undefined?null:db.rows[i]}
  const ehResp=r=>!!r.idPai||r.tipo==='resposta'
- const nomeVideo=v=>v.titulo?v.titulo+' ('+v.id+')':v.id
+ const nomeVideo=v=>v.titulo&&v.titulo!==v.id?v.titulo+' ('+v.id+')':v.id
  function estratoAmostra(r,por){
   const v=idx().videos.get(r.videoId)
   return por==='grupo'?v.g:por==='video'?nomeVideo(v):por==='tipo'?(ehResp(r)?'Resposta':'Comentário principal'):'Base completa'
@@ -291,7 +291,7 @@ const Conteudo=(()=>{
     h('label',{},'Nome ',h('input',{value:E.quem[Math.min(avaliador,1)],disabled:avaliador===2,'aria-label':'Nome do avaliador',onchange:e=>{E.quem[avaliador]=e.target.value.trim()||'Avaliador '+(avaliador+1);mudou();tela()}}))),
    E.papel!==2&&linha(h('label',{},h('input',{type:'checkbox',checked:E.emo,onchange:e=>{E.emo=e.target.checked;mudou();tela()}}),' Codificar também emoção, polaridade e ironia'),E.emo&&sel(Object.entries(EMO.MODELOS).map(([k,v])=>[k,v.nome]),E.modelo,trocarModelo,'Modelo de emoções')),h('progress',{max:F.length||1,value:feitos}),nota(n0(feitos)+' de '+n0(F.length)+' codificados. Atalhos: a letra do código, '+(E.emo?'números para a emoção, Enter para avançar, ':'')+'← e →.')]
   if(!a)return [...topo,h('p',{class:'aviso'},avaliador===2?'Não há divergências entre os dois avaliadores.':'Nada para codificar.')]
-  return [...topo,h('div',{id:'item'},h('small',{},[(pos+1)+' de '+F.length,v&&(v.titulo||v.id),r&&(ehResp(r)?'Resposta':'Comentário principal')].filter(Boolean).join(' · ')),
+  return [...topo,h('div',{id:'item'},h('small',{},[(pos+1)+' de '+F.length,v&&(v.titulo||v.id),r&&(['trecho','fala'].includes(r.tipo)?r.id:ehResp(r)?'Resposta':'Comentário principal')].filter(Boolean).join(' · ')),
     pai&&h('div',{class:'ctx'},h('b',{},'Em resposta a: '),pai.texto),
     h('p',{class:'fala'},r?r.texto:'Texto fora desta base (ID '+a.id+').'),
     avaliador===2&&h('p',{},E.quem[0]+': '+a.c1+' · '+(catL(a.c1)?.nome||'')+' | '+E.quem[1]+': '+a.c2+' · '+(catL(a.c2)?.nome||'')),
@@ -509,12 +509,17 @@ const Conteudo=(()=>{
    x.fillText(s,E0-18,y);x.textAlign='left';x.fillText(pct(b.p),X(b.ic[1])+14,y)
   })
  }
+ function descreve(){
+  const g=[['trecho',(n,m)=>n+' trechos de '+m+' documento(s)'],['fala',(n,m)=>n+' trechos de fala transcritos de '+m+' vídeo(s) ou áudio(s)'],['ig',(n,m)=>n+' comentários de '+m+' publicação(ões) do Instagram'],['yt',(n,m)=>n+' comentários e respostas de '+m+' vídeo(s)']],q=new Map()
+  for(const r of db.rows){const k=r.tipo==='trecho'||r.tipo==='fala'?r.tipo:r.canal==='Instagram'?'ig':'yt',x=q.get(k)||{n:0,v:new Set()};x.n++;x.v.add(r.videoId);q.set(k,x)}
+  return g.filter(([k])=>q.has(k)).map(([k,t])=>t(n0(q.get(k).n),n0(q.get(k).v.size))).join('; ')
+ }
  function textoMetodo(R){
   const p=R.prev,f=E.livro.foco,k=AC.kappa(pares().map(a=>[a.c1,a.c2])),kb=AC.kappa(pares().map(a=>[ehFoco(a.c1)?1:0,ehFoco(a.c2)?1:0])),pr=resPrec('foco'),m=contraManual(),nv=idx().videos.size
   const por={grupo:'grupo do vídeo',video:'vídeo',tipo:'posição na conversa',importado:'grupo'}[E.estratoPor]
   const s=[]
   if(E.pesquisa.tema)s.push('TEMA\n'+E.pesquisa.tema+(E.pesquisa.objetivo?'\nObjetivo: '+E.pesquisa.objetivo:''))
-  s.push('MÉTODO\nO corpus reúne '+n0(db.rows.length)+' comentários e respostas de '+n0(nv)+' vídeo(s). '+(E.censo?'Todos os '+n0(E.amostra.length)+' itens com texto foram selecionados para codificação':E.estratoPor==='importado'?'Foi usada uma amostra de '+n0(E.amostra.length)+' itens, importada já codificada':por?'Foi sorteada uma amostra aleatória estratificada por '+por+', com até '+n0(E.porEstrato)+' itens por estrato e semente '+E.semente+', num total de '+n0(E.amostra.length)+' itens':'Foi sorteada uma amostra aleatória simples de '+n0(E.amostra.length)+' itens, com semente '+E.semente)+'. Cada item recebeu um único código do livro “'+E.livro.nome+'”, com '+letras().length+' categorias. Codificação: '+E.quem[0]+'.')
+  s.push('MÉTODO\nO corpus reúne '+descreve()+'. '+(E.censo?'Todos os '+n0(E.amostra.length)+' itens com texto foram selecionados para codificação':E.estratoPor==='importado'?'Foi usada uma amostra de '+n0(E.amostra.length)+' itens, importada já codificada':por?'Foi sorteada uma amostra aleatória estratificada por '+por+', com até '+n0(E.porEstrato)+' itens por estrato e semente '+E.semente+', num total de '+n0(E.amostra.length)+' itens':'Foi sorteada uma amostra aleatória simples de '+n0(E.amostra.length)+' itens, com semente '+E.semente)+'. Cada item recebeu um único código do livro “'+E.livro.nome+'”, com '+letras().length+' categorias. Codificação: '+E.quem[0]+'.')
   if(nomePeriodo())s.push('Foram considerados só os comentários publicados '+nomePeriodo()+' (UTC): '+n0(db.rows.length)+' de '+n0(full.rows.length)+' coletados.')
   if(algumaTriagem())s.push('Na pré-análise, '+n0(motivos().filter((x,i)=>fora(i)).length)+' itens foram retirados antes da amostra: '+Object.keys(EMO.REGRAS).filter(k=>E.triagem[k]).map(k=>EMO.REGRAS[k].toLowerCase()+' ('+n0(motivos().filter(x=>x===k).length)+')').join('; ')+'.')
   if(k)s.push('Uma parte de '+n0(k.n)+' itens foi codificada uma segunda vez ('+E.quem[1]+'), com concordância de '+pct(k.po)+(k.k===null?'':' (κ de Cohen = '+dec(k.k,2)+', '+AC.forca(k.k)+' segundo Landis e Koch, 1977)')+' e de '+pct(kb.po)+' na distinção entre itens com e sem '+f+'.')

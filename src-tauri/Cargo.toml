@@ -1,6 +1,6 @@
 [package]
 name="extrator-qualitativo"
-version="0.7.0"
+version="0.9.1"
 edition="2021"
 license="EUPL-1.2"
 authors=["Fábio Bispo dos Santos"]

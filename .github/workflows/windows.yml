@@ -20,12 +20,13 @@ jobs:
       - run: node interface-conteudo.cjs
       - run: node interface-emocoes.cjs
       - run: node interface-periodo.cjs
+      - run: node interface-fontes.cjs
       - run: node servidor/teste.cjs
       - name: Pacote local do administrador
         shell: pwsh
         run: |
           mkdir pacote
-          Copy-Item servidor/voz.cjs,servidor/*.cmd,servidor/LEIA-ME.txt,NOTAS-0.7.0.md,public/Inicio.html,public/nucleo.js,LICENSE,MIT*.txt pacote/
+          Copy-Item servidor/voz.cjs,servidor/*.cmd,servidor/LEIA-ME.txt,NOTAS-0.9.1.md,public/Inicio.html,public/nucleo.js,LICENSE,MIT*.txt pacote/
           $runtime = (Get-Command node.exe).Source
           Copy-Item $runtime pacote/node.exe
           $version = node -v
@@ -59,7 +60,7 @@ jobs:
           if-no-files-found: error
   publicar:
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publicar Vozes 0.7.0' && github.event.repository.private == false
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publicar Vozes 0.9.1' && github.event.repository.private == false
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -76,9 +77,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir saida
-          (cd artefatos/Vozes-Servidor-Local && zip -qr ../../saida/Vozes-Local-Windows-0.7.0.zip .)
-          cp artefatos/Extrator-Windows-x64/*setup.exe saida/Vozes-Setup-0.7.0.exe
-          cp public/Inicio.html saida/Vozes-0.7.0.html
-          git archive --format=zip --prefix=Vozes-0.7.0/ -o saida/Vozes-Fonte-0.7.0.zip HEAD
+          (cd artefatos/Vozes-Servidor-Local && zip -qr ../../saida/Vozes-Local-Windows-0.9.1.zip .)
+          cp artefatos/Extrator-Windows-x64/*setup.exe saida/Vozes-Setup-0.9.1.exe
+          cp public/Inicio.html saida/Vozes-0.9.1.html
+          git archive --format=zip --prefix=Vozes-0.9.1/ -o saida/Vozes-Fonte-0.9.1.zip HEAD
           (cd saida && sha256sum Vozes-* > SHA256SUMS.txt)
-          gh release create v0.7.0 saida/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Vozes 0.7.0' --notes-file NOTAS-0.7.0.md --latest
+          gh release create v0.9.1 saida/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Vozes 0.9.1' --notes-file NOTAS-0.9.1.md --latest

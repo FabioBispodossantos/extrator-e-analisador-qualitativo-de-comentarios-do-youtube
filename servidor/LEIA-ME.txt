@@ -1,4 +1,4 @@
-VOZES 0.7.0 | Teste local para Windows x64
+VOZES 0.9.1 | Teste local para Windows x64
 
 Para analisar sem chave e sem iniciar o servidor, abra Inicio.html.
 Para coleta, cada usuário configura a própria chave no seu computador.
@@ -46,7 +46,7 @@ para ler até 10 trechos. A unidade de análise é uma mensagem, incluindo respo
 As expressões ignoram pontuação e não atravessam mensagens. A lista de palavras
 comuns só se aplica a palavras individuais. Registre os filtros usados na pesquisa.
 
-ANÁLISE DE CONTEÚDO (0.7.0)
+ANÁLISE DE CONTEÚDO (0.9.1)
 Abra a base e clique em Análise de conteúdo, em Minha análise. Siga as etapas
 1 a 6. Salve o projeto ao terminar cada sessão. A folha do segundo avaliador
 contém textos de comentários: envie por canal seguro.

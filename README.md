@@ -1,4 +1,4 @@
-# Vozes · Extrator e Analisador Qualitativo de Comentários do YouTube
+# Vozes: Extrator e Analisador Qualitativo de Comentários do YouTube
 
 [![Downloads de arquivos](https://img.shields.io/github/downloads/FabioBispodossantos/extrator-e-analisador-qualitativo-de-comentarios-do-youtube/total?label=Downloads)](https://github.com/FabioBispodossantos/extrator-e-analisador-qualitativo-de-comentarios-do-youtube/releases)
 ![Estrelas](https://img.shields.io/github/stars/FabioBispodossantos/extrator-e-analisador-qualitativo-de-comentarios-do-youtube?label=Estrelas)
@@ -7,20 +7,20 @@
 ![Último commit](https://img.shields.io/github/last-commit/FabioBispodossantos/extrator-e-analisador-qualitativo-de-comentarios-do-youtube?label=Atualiza%C3%A7%C3%A3o)
 [![Licença](https://img.shields.io/badge/Licen%C3%A7a-EUPL--1.2-087064)](LICENSE)
 
-**[Baixar o Vozes](https://github.com/FabioBispodossantos/extrator-e-analisador-qualitativo-de-comentarios-do-youtube/releases/latest)** · [Como citar](CITATION.cff) · DOI do Vozes ainda não atribuído.
+**[Baixar o Vozes](https://github.com/FabioBispodossantos/extrator-e-analisador-qualitativo-de-comentarios-do-youtube/releases/latest)** · [Como citar](CITATION.cff) · DOI: consulte o registro no Zenodo.
 
 O contador soma downloads de arquivos anexados às versões. Uma pessoa pode baixar vários arquivos. Os indicadores têm atualização periódica.
 
-## Vozes 0.7.0
+## Vozes 0.9.1
 
-O Vozes reúne coleta de comentários públicos do YouTube, leitura de conversas, nuvem de palavras, codificação temática e análise de concordância entre avaliadores. Esta versão permite filtrar comentários por período e comparar curtidas. A estimativa opcional de avaliações negativas de vídeos vem de um serviço externo e deve ser identificada como estimativa.
+O Vozes reúne coleta de comentários públicos do YouTube, leitura de conversas, nuvem de palavras, codificação temática e análise de concordância entre avaliadores. A versão também lê PDF, Word e texto, transcreve vídeo e áudio no computador do pesquisador, lê comentários do Instagram de contas próprias ou autorizadas e classifica emoções com leitura humana ou apoio de IA. Permite filtrar comentários por período e comparar curtidas. A estimativa opcional de avaliações negativas de vídeos vem de um serviço externo e deve ser identificada como estimativa.
 
 ### Qual arquivo baixar?
 
-- **Vozes-0.7.0.html** abre no navegador. Use uma base local ou explore o exemplo fictício.
-- **Vozes-Local-Windows-0.7.0.zip** contém o servidor local. Extraia a pasta inteira e abra Iniciar.cmd.
-- **Vozes-Setup-0.7.0.exe** instala o aplicativo em Windows x64. O instalador não tem assinatura digital de fornecedor.
-- **Vozes-Fonte-0.7.0.zip** inclui código, licença, créditos e testes com identificadores fictícios.
+- **Vozes-0.9.1.html** abre no navegador. Use uma base local ou explore o exemplo fictício.
+- **Vozes-Local-Windows-0.9.1.zip** contém o servidor local. Extraia a pasta inteira e abra Iniciar.cmd.
+- **Vozes-Setup-0.9.1.exe** instala o aplicativo em Windows x64. O instalador não tem assinatura digital de fornecedor.
+- **Vozes-Fonte-0.9.1.zip** inclui código, licença, créditos e testes com identificadores fictícios.
 
 A coleta online exige uma chave própria da YouTube Data API v3. Não compartilhe sua chave nem publique projetos brutos. Confira as somas SHA-256 no arquivo de verificação.
 
@@ -55,7 +55,7 @@ A interface desktop usa React e TypeScript dentro do Tauri 2 com inicialização
 
 O conjunto integrado é oferecido sob EUPL-1.2, sem garantia, conforme LICENSE. Os componentes originais de https://github.com/FabioBispodossantos/extrator-comentarios-youtube e https://github.com/FabioBispodossantos/pesquisa-reportagens-youtube mantêm os avisos MIT anexos. Alterações incluem comunicação entre abas, normalização e codificação manual. Referência arquitetural independente em https://github.com/cardososampaio/labiia_quali_magnolia. Sem afiliação ao projeto ou ao YouTube.
 
-SANTOS, Fábio Bispo dos. Extrator e Analisador Qualitativo de Comentários do YouTube. Versão 0.7.0. Software, 2026. Consulte CITATION.cff. Não há DOI ou registro oficial atribuído neste pacote.
+SANTOS, Fábio Bispo dos. **Vozes**: Extrator e Analisador Qualitativo de Comentários do YouTube. Versão 0.9.1. Software, 2026. Consulte CITATION.cff. O DOI consta no registro do Zenodo.
 
 ## Guia visual da chave
 
@@ -88,3 +88,13 @@ O programa não classifica emoções sozinho nem envia dados. Ele gera um roteir
 A busca da tela inicial funciona com chave própria, sem o servidor. O período da coleta avançada também filtra a lista já encontrada. Em Minha análise, “Período dos comentários” restringe toda a análise, e o projeto salvo guarda a base completa e o período escolhido.
 
 “Curtidas e não gostei” mostra as curtidas de vídeos e comentários. A API não informa “não gostei” a terceiros (https://developers.google.com/youtube/v3/revision_history). A estimativa opcional vem de Return YouTube Dislike (https://returnyoutubedislike.com), que recebe só os IDs dos vídeos. Comentários não têm esse número: use a polaridade codificada.
+
+## Outras fontes (0.8.0)
+- Documentos: PDF com texto, DOCX, ODT e TXT, lidos localmente. Unidade de análise: parágrafo, frase, página ou documento. Sem OCR.
+- Vídeo e áudio: transcrição local com Whisper (base ou small) por Transformers.js 4.4.0. O áudio não sai do computador. O código vem de cdn.jsdelivr.net e o modelo de huggingface.co. Também lê SRT e VTT.
+- Instagram: texto copiado da tela, CSV ou JSON da API oficial. O programa não coleta comentários de terceiros no Instagram.
+
+O leitor de PDF é o PDF.js 4.10.38, da Mozilla, licença Apache 2.0 (vendor/LICENCA-PDFJS.txt).
+
+## Instagram pelo link (0.9.0)
+Extrai comentários e respostas pela API oficial (graph.instagram.com, Instagram Login), com o código de acesso da conta profissional que fez a publicação. O código não é salvo. A API não entrega comentários de publicações de terceiros, e o programa não faz raspagem, vedada pelos termos do Instagram.

@@ -27,16 +27,39 @@
 <small>Limite inclui respostas. Comentários principais em ordem do mais recente. O corte pode interromper uma conversa.</small></section>
 </form>
 <h2>Ou trabalhe com sua própria base</h2>
-<input type=file id=file accept=".json,.csv,.tsv,.txt" hidden>
+<input type=file id=file accept=".json,.csv,.tsv,.txt,.pdf,.docx,.odt,.srt,.vtt,.mp4,.mp3,.m4a,.wav,.webm,.ogg" hidden>
 <div class=grid>
-<div class="panel drop" id=drop><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 35V10Q4 7 7 7H19L24 13H40Q44 13 44 17V36Q44 40 40 40H8Q4 40 4 35Z"/><path d="M24 33V20M18 26L24 20L30 26"/></svg><h2>Abra uma base ou projeto</h2><p>Arraste o arquivo para cá ou use o botão abaixo.</p><button class=primary id=choose>Escolher arquivo</button><small>CSV, TSV, TXT ou JSON · um arquivo por vez</small></div>
+<div class="panel drop" id=drop><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 35V10Q4 7 7 7H19L24 13H40Q44 13 44 17V36Q44 40 40 40H8Q4 40 4 35Z"/><path d="M24 33V20M18 26L24 20L30 26"/></svg><h2>Abra uma base ou projeto</h2><p>Arraste o arquivo para cá ou use o botão abaixo.</p><button class=primary id=choose>Escolher arquivo</button><small>CSV, TSV, TXT, JSON, PDF, Word, vídeo ou áudio</small></div>
 <div class=panel><h2>Cole seus comentários</h2><p>Use uma linha por comentário ou cole uma tabela do Excel com cabeçalho.</p><textarea id=paste aria-label="Comentários" placeholder="Cole aqui os textos que deseja analisar…"></textarea><button id=go class=primary>Analisar textos →</button></div>
 </div>
 <div role=alert id=err></div>
+<div class="panel" style="margin-bottom:18px"><h2>Outras fontes</h2><p>Analise com o mesmo método textos que não vieram do YouTube.</p><div class=row><button id=odoc>PDF, Word e texto</button><button id=omid>Vídeo, áudio ou música</button><button id=oins>Instagram</button></div></div>
 <div class="panel sample"><div><b>Primeira vez por aqui?</b><small>Explore um debate fictício sobre educação digital com comentários e respostas.</small></div><button id=demo>Abrir exemplo →</button></div>
-<details><summary>Autoria e referências</summary><p>Vozes 0.7.0 · Fábio Bispo dos Santos · EUPL-1.2.</p><p>O labiia_quali, desenvolvido pelo professor Rafael Cardoso Sampaio, serviu de referência para a arquitetura desktop e para o planejamento da exportação CSV. A análise é executada pelo próprio Vozes. Referência do labiia_quali · DOI 10.5281/zenodo.24987273.</p></details>
 <details><summary>Como organizar a planilha e usar o labiia_quali</summary><p>Para CSV ou TSV, nomeie a coluna dos comentários como Texto. Para preservar as conversas, use também ID, Responde a e ID do vídeo. No Excel, você pode copiar a tabela com a primeira linha e colar acima. Em Minha análise, use “CSV para labiia_quali” e importe o arquivo no outro programa, escolhendo Texto como conteúdo.</p></details>
-<p class=note>Neste computador · Fábio Bispo dos Santos · Versão 0.7.0<br>Para pesquisar, execute Iniciar.cmd neste computador. Para analisar arquivos, basta abrir Inicio.html. A opção avançada mantém a coleta com chave própria.</p></section>
+<details><summary>Autoria e referências</summary><p>Vozes 0.9.1 · Fábio Bispo dos Santos · EUPL-1.2.</p><p>O labiia_quali, desenvolvido pelo professor Rafael Cardoso Sampaio, serviu de referência para a arquitetura desktop e para o planejamento da exportação CSV. A análise é executada pelo próprio Vozes. Referência do labiia_quali · DOI 10.5281/zenodo.24987273.</p></details>
+<p class=note>Neste computador · Fábio Bispo dos Santos · Versão 0.9.1<br>Para pesquisar, execute Iniciar.cmd neste computador. Para analisar arquivos, basta abrir Inicio.html. A opção avançada mantém a coleta com chave própria.</p></section>
+<dialog id=fonte aria-labelledby=ftit>
+<div class=row style="justify-content:space-between"><h2 id=ftit></h2><button type=button id=ffechar>Fechar ×</button></div>
+<div id=fpdoc><p>Os arquivos são lidos neste computador e não saem dele. Escolha um ou mais.</p>
+<div class=row><button type=button class=primary id=fbdoc>Escolher documentos</button><label>Unidade de análise <select id=funi><option value=paragrafo>Parágrafo</option><option value=frase>Frase</option><option value=pagina>Página (só PDF)</option><option value=documento>Documento inteiro</option></select></label></div><input type=file id=fadoc multiple hidden accept=".pdf,.docx,.odt,.txt,.md,.doc"></div>
+<div id=fpmidia hidden><p>O áudio é transcrito neste computador e não é enviado. Só o modelo de transcrição é baixado da internet, dos sites jsDelivr e Hugging Face.</p>
+<div class=row><button type=button class=primary id=fbmid>Escolher vídeo, áudio ou legenda</button><label>Idioma <select id=fidi><option value=portuguese>Português</option><option value=english>Inglês</option><option value=spanish>Espanhol</option><option value="">Detectar</option></select></label>
+<label>Modelo <select id=fmod><option value="onnx-community/whisper-base">Whisper base · rápido, 77 MB</option><option value="onnx-community/whisper-small">Whisper small · mais preciso, 250 MB</option></select></label><button type=button id=fgo>Transcrever</button></div>
+<p id=flista></p><p><small>Aceita MP4, WebM, MP3, M4A, WAV, OGG e legendas SRT ou VTT. Em música, os instrumentos atrapalham: espere mais erros e confira a letra inteira. Letras e obras têm direitos autorais (Lei nº 9.610/1998): no trabalho, cite só trechos.</small></p><input type=file id=famid multiple hidden accept="video/*,audio/*,.srt,.vtt,.mkv"></div>
+<div id=fpinsta hidden>
+<h3 style="margin:14px 0 4px">Pelo link</h3><p>Funciona com publicações da sua conta profissional ou de uma conta que lhe deu acesso, como a da instituição pesquisada.</p>
+<label>Link da publicação ou reel (um por linha)<textarea id=flink style="min-height:62px" placeholder="https://www.instagram.com/p/…"></textarea></label>
+<label>Código de acesso da conta <input id=ftok type=password autocomplete=off style="width:100%" placeholder="Começa com IG"></label>
+<div class=row><button type=button class=primary id=fext>Extrair comentários</button><small>O código fica só nesta janela. Não é salvo no projeto.</small></div>
+<details><summary>Como obter o código de acesso</summary><ol><li>A conta do Instagram precisa ser profissional (empresa ou criador).</li><li><a href="https://business.facebook.com/business/loginpage/?next=https%3A%2F%2Fdevelopers.facebook.com%2Fapps%2F" target="_blank" rel="noopener">Abra o Meta for Developers</a> e clique em “Continuar com o Facebook”. Sem entrar, a página de aplicativos mostra “Página não encontrada”.</li><li>Crie um aplicativo com o produto Instagram.</li><li>No menu à esquerda, abra Instagram e depois “API setup with Instagram login”.</li><li>Adicione a conta e clique em “Generate token”. Entre no Instagram e autorize a leitura de comentários.</li><li>Copie o código e cole acima. Trate-o como senha: não envie a ninguém.</li></ol></details>
+<details><summary>A publicação é de outra conta?</summary><p>No YouTube, a API entrega comentários de qualquer vídeo público. No Instagram, só os da conta que autorizou. Os termos do Instagram proíbem a coleta automática sem permissão, e o Vozes não faz isso. Você pode pedir ao dono da conta que extraia com o Vozes e envie o arquivo, solicitar acesso à <a href="https://transparency.meta.com/researchtools/meta-content-library" target="_blank" rel="noopener">Meta Content Library</a>, voltada à pesquisa, ou copiar da tela, abaixo.</p></details>
+<h3 style="margin:20px 0 4px">Copiar da tela ou abrir arquivo</h3><p>Abra a publicação no computador, role para carregar os comentários, selecione do primeiro nome até o fim da lista, copie e cole abaixo. A data e a ligação entre respostas não vêm nesta forma. Também aceita CSV com as colunas Texto, Autor e Curtidas, ou JSON da API.</p>
+<label>Nome da publicação <input id=fnome style="width:100%" placeholder="Ex.: Post da campanha 180"></label>
+<textarea id=ftxt aria-label="Comentários copiados do Instagram" placeholder="Cole aqui os comentários copiados"></textarea>
+<div class=row><button type=button id=fler>Ler comentários</button><button type=button id=fbins>Abrir CSV ou JSON</button></div><input type=file id=fains hidden accept=".csv,.tsv,.json"></div>
+<progress id=fprog max=1 value=0 hidden style="width:100%"></progress><p id=fmsg role=status></p><div id=fver></div>
+<label id=fsomal style="display:block;margin:12px 0"><input type=checkbox id=fsoma> Somar à base já aberta (desmarque para substituir)</label>
+<div class="row pe"><button type=button class=primary id=fusar disabled>Usar na análise →</button></div></dialog>
 <dialog id=options><h2>Coleta online</h2><p>Modo avançado com chave própria. Para usar o servidor, volte à busca da tela inicial. Se já tem os dados, volte ao início e use a análise local.</p><div class=row><button id=searchOnline class=primary>Buscar vídeos</button><button id=linksOnline>Usar links</button><button id=tutorial>▶ Como criar a chave · 1 min 03 s</button><button id=back>Voltar</button></div></dialog>
 <dialog id="lesson" aria-labelledby="lessonName" style="width:900px;max-width:96vw;max-height:94vh;padding:16px">
 <div class="row" style="justify-content:space-between;margin-bottom:10px"><b id="lessonName">Como criar a chave do YouTube</b><button id="closeLesson">Fechar ×</button></div>
@@ -60,7 +83,7 @@
 #lexview>div{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center}
 @media(max-width:840px){#lexview>div{display:block}}
 </style>
-<div class=row><button class=primary id=save>Salvar projeto</button><button id=newFile>Outro arquivo</button></div>
+<div class=row><button class=primary id=save>Salvar projeto</button><button id=newFile>Outro arquivo</button><select id=maisfonte aria-label="Adicionar outra fonte" style="padding:10px;border:1px solid #c9d7dc;border-radius:9px;background:white;font:inherit"><option value="">+ Adicionar fonte…</option><option value=doc>PDF, Word e texto</option><option value=midia>Vídeo, áudio ou música</option><option value=insta>Instagram</option></select></div>
 <details id=per class=caixa open><summary>Período dos comentários</summary>
 <div class=row><label>De <input type=date id=cde></label><label>Até <input type=date id=cate></label><button class=primary id=perok>Aplicar período</button><button id=perfim>Base completa</button></div>
 <small id=perinfo role=status></small></details>
@@ -90,6 +113,7 @@
 <div id=examples></div></section></details>
 <style>
 .caixa{margin:14px 0;background:#fff;border:1px solid #d4e1e3;padding:16px;border-radius:14px}.caixa>summary{font-size:18px;font-weight:650}.caixa .row{margin:12px 0}.caixa h3{font-size:16px;margin:18px 0 6px}.caixa select{padding:9px;border:1px solid #cad9df;border-radius:8px;background:white;font:inherit}.caixa table{border-collapse:collapse;width:100%;font-size:14px}.caixa td,.caixa th{text-align:right;padding:7px 8px;border-bottom:1px solid #edf1f2}.caixa td:first-child,.caixa th:first-child{text-align:left;overflow-wrap:anywhere;min-width:190px}.caixa th{background:#edf5f4;color:#17475a}.caixa .rolar{overflow:auto;max-height:380px}
+#fonte{width:900px;max-width:96vw;max-height:94vh;overflow:auto}#fonte .row{margin:12px 0}#fonte select{padding:9px;border:1px solid #cad9df;border-radius:8px;background:white;font:inherit;max-width:100%}#fonte textarea{width:100%;min-height:130px;margin:8px 0}#fonte .transc{min-height:240px}#fonte table{border-collapse:collapse;width:100%;font-size:14px}#fonte td{padding:7px 8px;border-bottom:1px solid #edf1f2;vertical-align:top;overflow-wrap:anywhere}#fonte td:first-child{white-space:nowrap;color:#526a7b}#fonte .rolar{overflow:auto;max-height:300px}#fonte .pe{position:sticky;bottom:-26px;background:white;margin:0 -26px -26px;padding:14px 26px;border-top:1px solid #dce4e8}#fmsg{color:#07645b;font-weight:600}
 #cont{margin:18px 0;background:#fff;border:1px solid #d4e1e3;padding:16px;border-radius:14px}
 #cont>summary{font-size:18px;font-weight:650}#cont .row{margin:12px 0}
 #cont select,#cont input[type=number]{padding:9px;border:1px solid #cad9df;border-radius:8px;background:white;font:inherit;max-width:100%}
@@ -114,6 +138,7 @@
 <input type=file id=acfile hidden>
 <header><input id=query placeholder="Buscar termo, código, nota ou vídeo" aria-label="Busca"><button id=clear>Limpar</button><button id=prev>Anterior</button><span id=page></span><button id=next>Próxima</button></header>
 <div id=match></div><div id=pills></div><div id=cards></div></main>
+<script type="text/plain" id=pdfjs>PDFJS_A</script>
 <script src="nucleo.js"></script><script src="model.js"></script>
 <script>
 const el=id=>document.getElementById(id),frames=[...document.querySelectorAll('iframe')],tabs=['online','extract','resume','start'].map(el)
@@ -170,6 +195,7 @@ el('choose').onclick=el('newFile').onclick=()=>el('file').click()
 function report(e){el('err').textContent=e.message;show(3)}
 async function openData(f){
  if(!f)return
+ if(outraFonte([f]))return
  try{
  const ext=f.name.split('.').pop().toLowerCase()
  if(!['txt','csv','tsv','json'].includes(ext))throw Error('Use CSV, TSV, TXT ou JSON. Para Excel, cole a tabela na caixa de texto.')
@@ -182,7 +208,7 @@ async function openData(f){
 el('file').onchange=e=>{openData(e.target.files[0]);e.target.value=''}
 el('drop').ondragover=e=>{e.preventDefault();el('drop').classList.add('over')}
 el('drop').ondragleave=()=>el('drop').classList.remove('over')
-el('drop').ondrop=e=>{e.preventDefault();el('drop').classList.remove('over');openData(e.dataTransfer.files[0])}
+el('drop').ondrop=e=>{e.preventDefault();el('drop').classList.remove('over');if(!outraFonte(e.dataTransfer.files))openData(e.dataTransfer.files[0])}
 el('go').onclick=()=>{
  try{const t=el('paste').value;loadRows(importar(t,t.split('\n')[0].includes('\t')?'tsv':'txt'),'Comentários colados')}catch(e){report(e)}
 }
@@ -255,6 +281,7 @@ el('previa').hidden=window===window.top&&/^(file|https?|tauri):$/.test(location.
 /*LEX*/
 /*CONTEUDO*/
 full=db
+/*FONTES*/
 filter()
 /*BUSCA*/
 /*FRAMES*/
