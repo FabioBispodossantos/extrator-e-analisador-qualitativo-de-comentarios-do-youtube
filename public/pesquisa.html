@@ -82,6 +82,7 @@ footer{color:var(--mut);font-size:14px;padding:16px 0 48px}
  <div class="g"><div><label for="de">De</label><input type="date" id="de"></div><div><label for="ate">Até</label><input type="date" id="ate"></div>
  <div><label for="cat">Tipo de conteúdo</label><select id="cat"><option value="25">Notícias e política</option><option value="">Todos os vídeos</option><option value="27">Educação</option><option value="28">Ciência e tecnologia</option><option value="17">Esportes</option></select></div>
  <div><label for="pag">Vídeos por busca</label><select id="pag"><option value="1">até 50</option><option value="2">até 100</option><option value="4">até 200</option><option value="10">até 500</option></select></div></div></div>
+ <p class="h">O período vale para a data de publicação do vídeo. A lista abaixo mostra só os vídeos desse período, inclusive os de buscas anteriores. Para limitar a data dos comentários, use “Período dos comentários” em Minha análise.</p>
  <label class="c"><input type="checkbox" id="porano"> Fazer uma busca para cada ano do período (melhora a cobertura de períodos longos)</label>
  <details><summary>País, idioma, duração e canal</summary><div class="g">
  <div><label for="pais">País</label><select id="pais"><option value="BR">Brasil</option><option value="">Qualquer</option><option value="PT">Portugal</option><option value="AO">Angola</option><option value="MZ">Moçambique</option><option value="AR">Argentina</option><option value="MX">México</option><option value="ES">Espanha</option><option value="US">Estados Unidos</option><option value="GB">Reino Unido</option><option value="FR">França</option></select></div>
@@ -106,11 +107,11 @@ footer{color:var(--mut);font-size:14px;padding:16px 0 48px}
 <div class="tabs" role="tablist" id="tabs"><button role="tab" data-t="videos">Reportagens</button><button role="tab" data-t="coment">Comentários</button><button role="tab" data-t="analise">Análise</button><button role="tab" data-t="exportar">Exportar</button><button role="tab" data-t="sobre">Privacidade e uso</button></div>
 
 <section id="videos"><div class="card"><h2>3. Escolha as reportagens</h2>
- <div class="g"><div><label for="fv">Filtrar por título ou canal</label><input id="fv"></div><div><label for="fc">Categoria</label><select id="fc"></select></div><div><label for="ov">Ordenar por</label><select id="ov"><option value="">Ordem da busca</option><option value="comentarios">Mais comentados</option><option value="visualizacoes">Mais vistos</option><option value="publicado">Mais recentes</option></select></div></div>
+ <div class="g"><div><label for="fv">Filtrar por título ou canal</label><input id="fv"></div><div><label for="fc">Categoria</label><select id="fc"></select></div><div><label for="ov">Ordenar por</label><select id="ov"><option value="">Ordem da busca</option><option value="comentarios">Mais comentados</option><option value="visualizacoes">Mais vistos</option><option value="curtidas">Mais curtidos</option><option value="publicado">Mais recentes</option></select></div></div>
  <label class="c"><input type="checkbox" id="soimp"> Só canais que parecem ser de imprensa</label>
  <p class="h" id="cv"></p>
  <div class="r"><button id="todos">Selecionar os listados</button><button id="nenhum">Limpar seleção</button></div>
- <div class="s"><table class="m"><thead><tr><th></th><th>Reportagem</th><th>Publicada em</th><th class="n">Visualizações</th><th class="n">Comentários</th></tr></thead><tbody id="tv"></tbody></table></div>
+ <div class="s"><table class="m"><thead><tr><th></th><th>Reportagem</th><th>Publicada em</th><th class="n">Visualizações</th><th class="n">Curtidas</th><th class="n">Comentários</th></tr></thead><tbody id="tv"></tbody></table></div>
  <div class="r"><button data-pg="v-1">Anterior</button><span id="pv"></span><button data-pg="v1">Próxima</button></div>
  <h3>Extrair comentários dos selecionados</h3>
  <div class="g"><div><label for="max">Máximo por vídeo (0 = todos)</label><input id="max" type="number" min="0" step="100" value="1000"></div><div><label for="oc">Ordem</label><select id="oc"><option value="relevance">Mais relevantes</option><option value="time">Mais recentes</option></select></div></div>
@@ -195,6 +196,7 @@ $('lembrar').onchange = () => { if (!$('lembrar').checked) gravar('prv_chave', n
 $('buscar').onclick = () => {
   const o = { termos: P.listar($('termos').value), de: $('de').value, ate: $('ate').value, porAno: $('porano').checked, paginas: +$('pag').value, ordem: $('ord').value, pais: $('pais').value, idioma: $('idi').value, duracao: $('dur').value, categoriaYT: $('cat').value, canalId: $('canal').value.trim() };
   if (!o.termos.length) return status('Escreva ao menos um termo de busca.', true);
+  if ($('de').validity.badInput || $('ate').validity.badInput) return status('Há uma data incompleta no período. Preencha dia, mês e ano.', true);
   if (o.de && o.ate && o.de > o.ate) return status('A data inicial está depois da final.', true);
   if (o.porAno && !o.de) return status('Para buscar ano a ano, informe a data inicial.', true);
   trabalho(async c => {
@@ -212,7 +214,7 @@ $('addlinks').onclick = () => { const linhas = $('links').value.split(/[\s,]+/).
 
 $('extrair').onclick = () => {
   if (ficticio) return status('Estes são dados fictícios. Faça uma busca real para extrair comentários.', true);
-  const alvo = videos.filter(v => sel.has(v.id)); if (!alvo.length) return status('Selecione ao menos uma reportagem na lista.', true);
+  const alvo = videos.filter(v => sel.has(v.id) && v.passaFiltro); if (!alvo.length) return status('Selecione ao menos uma reportagem na lista.', true);
   const max = Math.max(0, parseInt($('max').value) || 0), respostas = $('resp').checked, ordem = $('oc').value;
   trabalho(async c => {
     const erros = []; let feitos = 0, total = 0, parou = false;
@@ -233,7 +235,7 @@ $('extrair').onclick = () => {
 };
 
 // ---- telas
-function tudo() { videos = P.classificar(videos, { incluir: $('inc').value, excluir: $('exc').value, categorias: $('cats').value, imprensa: $('imp').value, idioma: $('soidi').checked ? $('idi').value : '' });
+function tudo() { videos = P.classificar(videos, { incluir: $('inc').value, excluir: $('exc').value, categorias: $('cats').value, imprensa: $('imp').value, idioma: $('soidi').checked ? $('idi').value : '', de: $('de').value, ate: $('ate').value });
   const nomes = P.lerCategorias($('cats').value).map(c => c.nome), a = $('fc').value; $('fc').innerHTML = '<option value="">Todas</option>' + nomes.map(n => `<option>${esc(n)}</option>`).join('') + (nomes.length ? '<option value="-">Sem categoria</option>' : ''); if ([...$('fc').options].some(o => o.value === a)) $('fc').value = a;
   const ids = new Set(coment.map(c => c.videoId)), b = $('fvd').value; $('fvd').innerHTML = '<option value="">Todas</option>' + videos.filter(v => ids.has(v.id)).map(v => `<option value="${esc(v.id)}">${esc(v.titulo.slice(0, 70))}</option>`).join(''); if (ids.has(b)) $('fvd').value = b;
   telaV(); telaC(); if (!$('analise').hidden) analise(); }
@@ -243,10 +245,10 @@ function telaV() {
   vistosV = videos.filter(v => v.passaFiltro && (!$('soimp').checked || v.canalImprensa) && (!q || P.semAcento(v.titulo + ' ' + v.canal).includes(q)) && (!c || (c === '-' ? !v.categorias : v.categorias.split(' | ').includes(c))));
   if (o) vistosV.sort((a, b) => o === 'publicado' ? (a.publicado < b.publicado ? 1 : -1) : (b[o] ?? -1) - (a[o] ?? -1));
   pv = Math.max(0, Math.min(pv, paginas(vistosV.length, PV) - 1));
-  $('tv').innerHTML = vistosV.slice(pv * PV, pv * PV + PV).map(v => `<tr><td><input type="checkbox" data-id="${esc(v.id)}" aria-label="Selecionar ${esc(v.titulo)}" ${sel.has(v.id) ? 'checked' : ''}></td><td><a href="${esc(url(v.link))}" target="_blank" rel="noopener">${esc(v.titulo)}</a><br><span class="h">${esc(v.canal)}</span> ${v.canalImprensa ? '<span class="tag">provável imprensa</span>' : ''}${v.categorias.split(' | ').filter(Boolean).map(x => `<span class="tag">${esc(x)}</span>`).join('')}</td><td data-l="Publicada em">${data(v.publicado)}</td><td class="n" data-l="Visualizações">${fmt(v.visualizacoes)}</td><td class="n" data-l="Comentários">${v.comentarios === null ? 'desativados' : fmt(v.comentarios)}</td></tr>`).join('') || `<tr><td colspan="5">${videos.length ? 'Nenhuma reportagem passa nos filtros.' : 'As reportagens encontradas aparecem aqui.'}</td></tr>`;
+  $('tv').innerHTML = vistosV.slice(pv * PV, pv * PV + PV).map(v => `<tr><td><input type="checkbox" data-id="${esc(v.id)}" aria-label="Selecionar ${esc(v.titulo)}" ${sel.has(v.id) ? 'checked' : ''}></td><td><a href="${esc(url(v.link))}" target="_blank" rel="noopener">${esc(v.titulo)}</a><br><span class="h">${esc(v.canal)}</span> ${v.canalImprensa ? '<span class="tag">provável imprensa</span>' : ''}${v.categorias.split(' | ').filter(Boolean).map(x => `<span class="tag">${esc(x)}</span>`).join('')}</td><td data-l="Publicada em">${data(v.publicado)}</td><td class="n" data-l="Visualizações">${fmt(v.visualizacoes)}</td><td class="n" data-l="Curtidas">${fmt(v.curtidas)}</td><td class="n" data-l="Comentários">${v.comentarios === null ? 'desativados' : fmt(v.comentarios)}</td></tr>`).join('') || `<tr><td colspan="6">${videos.length ? 'Nenhuma reportagem passa nos filtros.' : 'As reportagens encontradas aparecem aqui.'}</td></tr>`;
   contaV(); $('pv').textContent = `Página ${pv + 1} de ${paginas(vistosV.length, PV)}`;
 }
-const contaV = () => { $('cv').textContent = `${fmt(vistosV.length)} listadas de ${fmt(videos.length)} encontradas · ${fmt(sel.size)} selecionadas`; };
+const contaV = () => { $('cv').textContent = `${fmt(vistosV.length)} listadas de ${fmt(videos.length)} encontradas · ${fmt(videos.filter(v => sel.has(v.id) && v.passaFiltro).length)} selecionadas${(n => n ? ` · ${fmt(n)} fora do período, escondidas` : '')(videos.filter(v => !v.noPeriodo).length)}`; };
 function telaC() {
   const q = P.semAcento($('ft').value.trim()), v = $('fvd').value, m = +$('ml').value || 0;
   vistosC = coment.filter(c => (!v || c.videoId === v) && c.curtidas >= m && (!q || P.semAcento(c.texto).includes(q)));
@@ -271,7 +273,10 @@ $('todos').onclick = () => { vistosV.forEach(v => sel.add(v.id)); telaV(); }; $(
 document.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => { const d = +b.dataset.pg.slice(1); if (b.dataset.pg[0] === 'v') { pv += d; telaV(); } else { pc += d; telaC(); } });
 let tm; const depois = f => () => { clearTimeout(tm); tm = setTimeout(f, 200); };
 ['fv', 'fc', 'ov', 'soimp'].forEach(i => $(i).oninput = depois(() => { pv = 0; telaV(); })); ['ft', 'fvd', 'ml'].forEach(i => $(i).oninput = depois(() => { pc = 0; telaC(); }));
-['inc', 'exc', 'cats', 'imp', 'soidi', 'idi'].forEach(i => $(i).oninput = depois(tudo)); ['termos', 'de', 'ate', 'pag', 'porano'].forEach(i => $(i).oninput = custo);
+['inc', 'exc', 'cats', 'imp', 'soidi', 'idi'].forEach(i => $(i).oninput = depois(tudo)); ['termos', 'pag', 'porano'].forEach(i => $(i).oninput = custo); ['de', 'ate'].forEach(i => $(i).oninput = depois(() => { custo(); pv = 0; tudo(); }));
+// Pacote enviado à análise: só vídeos que passam nos filtros e no período.
+const pacote = () => { const ok = new Map(videos.filter(v => v.passaFiltro).map(v => [v.id, v])), rows = coment.filter(c => ok.has(c.videoId)), ids = new Set(rows.map(c => c.videoId));
+  return { kind: 'rows', rows, periodo: { from: $('de').value, to: $('ate').value }, videos: [...ids].map(i => ok.get(i)).map(v => ({ id: v.id, title: v.titulo, channel: v.canal, date: v.publicado.slice(0, 10), views: v.visualizacoes, likes: v.curtidas })) }; };
 
 // ---- exportação
 function baixar(nome, d, tipo) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([d], { type: tipo })); a.download = nome; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); $('xst').textContent = `Arquivo ${nome} gerado.`; }

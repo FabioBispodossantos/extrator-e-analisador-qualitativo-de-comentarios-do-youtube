@@ -2,7 +2,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font:15px/1.55 'Segoe UI',system-ui;color:#19354a;background:#f4f6f8}button,input,textarea{font:inherit;padding:10px 15px;border:1px solid #c9d7dc;border-radius:9px;max-width:100%}button{background:white;color:#17475a;cursor:pointer;font-weight:600}button:hover{background:#e5f3f1}button:disabled{opacity:.46;cursor:default}button.primary{background:#08695e;color:white;border-color:#08695e}button.primary:hover{background:#055147}button:focus-visible,input:focus,textarea:focus{outline:3px solid #66bfb6}nav,header,.row,.brand{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav{padding:14px 4%;background:#112f43;color:white}nav button{border:0;background:transparent;color:#d3e0e6;font-size:14px}nav button.active,nav button:hover{background:#285168;color:white}.brand{font-size:21px;font-weight:700;margin-right:auto;letter-spacing:-.6px}.brand svg{width:34px}.brand span{font-size:13px;letter-spacing:0;font-weight:400;color:#b7cfd9;margin-left:6px}main,#home{max-width:1100px;margin:auto;padding:32px 26px}#home{padding-top:clamp(26px,6vh,76px)}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(27px,3vw,39px);letter-spacing:-1.3px;line-height:1.2}h2{font-size:20px;letter-spacing:-.4px}p,small{color:#526a7b}small{font-size:13px}.tag{color:#087064;font-weight:700;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:13px}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;margin:28px 0 18px}.panel,article,dialog{background:white;border:1px solid #dce4e8;border-radius:16px;box-shadow:0 3px 10px #17375006;padding:26px}.drop{background:#e8f5f1;border:2px dashed #8cbfb4;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:260px}.drop.over{background:#ccede6}.drop svg{width:46px;color:#087064;margin-bottom:12px}.drop small{margin-top:12px}.panel textarea{resize:vertical;width:100%;min-height:94px;margin:4px 0 10px}.sample{display:flex;align-items:center;gap:18px;padding:19px 24px;flex-wrap:wrap}.sample div{flex:1;min-width:200px}.sample small{display:block}.note{margin:23px 0;color:#526a7b;font-size:13px}iframe{width:100%;height:calc(100vh - 80px);border:0}header{margin:20px 0 10px}#query{flex:1;min-width:160px}article{padding:19px 22px;margin:12px 0}article p{white-space:pre-wrap;overflow-wrap:anywhere;color:#142f42;font-size:16px;margin:10px 0 16px}article small{overflow-wrap:anywhere}article input{width:32%}article textarea{width:65%;vertical-align:middle;height:48px}article.reply{margin-left:4%;border-left:4px solid #319d90}#stats{font-size:14px;color:#506578;margin-bottom:20px}#name{font-size:26px;overflow-wrap:anywhere}dialog{max-width:min(500px,90%)}dialog::backdrop{background:#112f4366}#pills{display:flex;flex-wrap:wrap;gap:6px}#pills button{color:#056157;padding:4px 11px;font-size:13px}#match{font-weight:600;color:#07645b}#err{color:#ae3535}details{margin:14px 0}summary{color:#22596b;cursor:pointer;font-weight:600}summary+p{margin-top:10px}@media(max-width:740px){.grid{grid-template-columns:1fr}.brand{width:100%}nav{gap:2px}nav button{padding:8px}article input,article textarea{width:100%}main,#home{padding:18px}.panel{padding:18px}}
 </style>
-<nav><div class="brand"><svg viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#64dbbf"/><path d="M8 9H28V24H17L11 29V24H8Z" fill="#112f43"/><path d="M13 14H23M13 19H19" stroke="#64dbbf" stroke-width="2"/></svg>Vozes <span>Pesquisa qualitativa · YouTube</span></div><button id=start class=active>Início</button><button id=resume disabled>Minha análise</button><button id=online>Coleta online · Avançado</button><button id=extract hidden>Extrator</button></nav>
+<nav><div class="brand"><svg viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#64dbbf"/><path d="M8 9H28V24H17L11 29V24H8Z" fill="#112f43"/><path d="M13 14H23M13 19H19" stroke="#64dbbf" stroke-width="2"/></svg>Vozes <span>Pesquisa qualitativa · YouTube</span></div><button id=start class=active>Início</button><button id=resume disabled>Minha análise</button><button id=online>Coleta online · Avançado</button><button id=extract hidden>Extrator</button></nav><div id=previa role=alert hidden style="background:#fff5dd;color:#5c4300;padding:14px 4%;font-size:15px"><b>Pré-visualização: a coleta no YouTube não funciona aqui.</b> Baixe este arquivo e abra-o no Chrome ou Edge com dois cliques. Não digite sua chave nesta tela. A análise de arquivos pode ser testada normalmente.</div>
+
 <section id=home>
 <div class=tag>Pesquisa no YouTube</div>
 <h1>O que você quer pesquisar?</h1>
@@ -13,7 +14,8 @@
 <label>Até<input style="display:block" id=to type=date required min=2005-01-01></label>
 <button id=findBtn class=primary>Pesquisar</button>
 </div>
-<small>Período de publicação dos vídeos em UTC. A busca traz até 25 resultados por relevância. As respostas podem ser posteriores ao período.</small>
+<label style="display:block;margin:10px 0">Sua chave da API do YouTube <small>(dispensável se o servidor local estiver aberto)</small><input id=homeKey type=password autocomplete=off style="display:block;width:100%;max-width:460px" placeholder="Cole aqui para pesquisar sem o servidor"></label>
+<small>Período de publicação dos vídeos em UTC. A busca traz até 50 resultados por relevância (25 pelo servidor local). As respostas podem ser posteriores ao período.</small>
 <div class=row style="margin-top:12px"><span role=status id=notice></span><button type=button id=stopFetch hidden>Interromper</button></div>
 <small id=budget></small>
 <div id=helpServer hidden><p>Abra Iniciar.cmd no pacote Servidor Vozes e mantenha a janela aberta. Se já estiver em execução, use o endereço abaixo.</p><a href="http://127.0.0.1:47831/" target="_blank" rel="noopener">Abrir o Vozes local no navegador</a></div>
@@ -32,8 +34,9 @@
 </div>
 <div role=alert id=err></div>
 <div class="panel sample"><div><b>Primeira vez por aqui?</b><small>Explore um debate fictício sobre educação digital com comentários e respostas.</small></div><button id=demo>Abrir exemplo →</button></div>
+<details><summary>Autoria e referências</summary><p>Vozes 0.7.0 · Fábio Bispo dos Santos · EUPL-1.2.</p><p>O labiia_quali, desenvolvido pelo professor Rafael Cardoso Sampaio, serviu de referência para a arquitetura desktop e para o planejamento da exportação CSV. A análise é executada pelo próprio Vozes. Referência do labiia_quali · DOI 10.5281/zenodo.24987273.</p></details>
 <details><summary>Como organizar a planilha e usar o labiia_quali</summary><p>Para CSV ou TSV, nomeie a coluna dos comentários como Texto. Para preservar as conversas, use também ID, Responde a e ID do vídeo. No Excel, você pode copiar a tabela com a primeira linha e colar acima. Em Minha análise, use “CSV para labiia_quali” e importe o arquivo no outro programa, escolhendo Texto como conteúdo.</p></details>
-<p class=note>Neste computador · Fábio Bispo dos Santos · Teste privado 0.4.0<br>Para pesquisar, execute Iniciar.cmd neste computador. Para analisar arquivos, basta abrir Inicio.html. A opção avançada mantém a coleta com chave própria.</p></section>
+<p class=note>Neste computador · Fábio Bispo dos Santos · Versão 0.7.0<br>Para pesquisar, execute Iniciar.cmd neste computador. Para analisar arquivos, basta abrir Inicio.html. A opção avançada mantém a coleta com chave própria.</p></section>
 <dialog id=options><h2>Coleta online</h2><p>Modo avançado com chave própria. Para usar o servidor, volte à busca da tela inicial. Se já tem os dados, volte ao início e use a análise local.</p><div class=row><button id=searchOnline class=primary>Buscar vídeos</button><button id=linksOnline>Usar links</button><button id=tutorial>▶ Como criar a chave · 1 min 03 s</button><button id=back>Voltar</button></div></dialog>
 <dialog id="lesson" aria-labelledby="lessonName" style="width:900px;max-width:96vw;max-height:94vh;padding:16px">
 <div class="row" style="justify-content:space-between;margin-bottom:10px"><b id="lessonName">Como criar a chave do YouTube</b><button id="closeLesson">Fechar ×</button></div>
@@ -58,10 +61,22 @@
 @media(max-width:840px){#lexview>div{display:block}}
 </style>
 <div class=row><button class=primary id=save>Salvar projeto</button><button id=newFile>Outro arquivo</button></div>
+<details id=per class=caixa open><summary>Período dos comentários</summary>
+<div class=row><label>De <input type=date id=cde></label><label>Até <input type=date id=cate></label><button class=primary id=perok>Aplicar período</button><button id=perfim>Base completa</button></div>
+<small id=perinfo role=status></small></details>
 <p><small>O projeto JSON contém textos, identificadores e notas. Guarde-o em local seguro.</small></p>
-<div class=row><b>Exportar comentários</b><select id=scope aria-label="Conjunto de dados"><option value=all>Base completa</option><option value=hits>Conversas da busca</option></select>
+<div class=row><b>Exportar comentários</b><select id=scope aria-label="Conjunto de dados"><option value=all>Todas as mensagens em uso</option><option value=hits>Conversas da busca</option></select>
 <button id=xls>Excel</button><button id=csv>CSV para labiia_quali</button><button id=txt>TXT</button></div>
 <small>O recorte escolhido vale para a exportação e a análise de palavras, inclusive respostas. Os arquivos usam pseudônimos por exportação. Revise textos e notas antes de divulgar.</small>
+<details id=reac class=caixa><summary>Curtidas e “não gostei”</summary>
+<p id=rtot></p>
+<div class=row><button id=rbusca class=primary>Buscar estimativa de “não gostei”</button><button id=rxls>Exportar Excel</button><label>Ordenar por <select id=rord><option value=curtidas>Curtidas</option><option value=naogostei>Não gostei</option><option value=visualizacoes>Visualizações</option><option value=comentarios>Curtidas nos comentários</option></select></label></div>
+<p id=rst role=status></p>
+<small>O YouTube não mostra mais o “não gostei” dos vídeos a outras pessoas. O número vem do serviço <a href="https://returnyoutubedislike.com" target="_blank" rel="noopener">Return YouTube Dislike</a> e é uma estimativa, não um dado oficial. Se o canal for seu, digite o valor do YouTube Studio.</small>
+<h3>Vídeos</h3><div class=rolar><table><thead><tr><th>Vídeo</th><th>Visualizações</th><th>Curtidas</th><th>Não gostei</th><th>Fonte</th><th>% de curtidas</th><th>Curtidas nos comentários</th></tr></thead><tbody id=rvid></tbody></table></div>
+<h3>Comentários</h3><small>O YouTube não informa o “não gostei” de comentários, nem como estimativa. Para medir a reação negativa, codifique a polaridade na etapa 4: as curtidas aparecem aqui separadas em positivas e negativas.</small>
+<div class=rolar><table><thead><tr><th>Conjunto</th><th>Mensagens</th><th>Curtidas</th><th>Média</th><th>Mediana</th><th>Sem curtida</th></tr></thead><tbody id=rcom></tbody></table></div>
+<h3>Comentários mais curtidos</h3><div class=rolar><table><thead><tr><th>Comentário</th><th>Curtidas</th></tr></thead><tbody id=rtop></tbody></table></div></details>
 <details id=lex><summary>Nuvem de palavras e frequências</summary>
 <div class=row><select aria-label="Unidade de análise" id=ngram><option value=1>Palavras</option><option value=2>Expressões de 2 palavras</option><option value=3>Expressões de 3 palavras</option></select>
 <label><input type=checkbox id=omit checked> Remover palavras comuns</label>
@@ -73,6 +88,30 @@
 <section style="min-width:0"><div style="overflow:auto;max-height:360px"><table><thead><tr><th>Termo</th><th>Ocorrências</th><th>Mensagens</th><th>%¹</th></tr></thead><tbody id=freqBody></tbody></table></div><small>¹ Percentual de mensagens que contêm o termo. Clique em um termo para ver os trechos.</small></section></div>
 <div class=row><button id=png>Salvar nuvem PNG</button><button id=rankcsv>Ranking completo CSV</button><button id=rankxls>Ranking Excel</button></div>
 <div id=examples></div></section></details>
+<style>
+.caixa{margin:14px 0;background:#fff;border:1px solid #d4e1e3;padding:16px;border-radius:14px}.caixa>summary{font-size:18px;font-weight:650}.caixa .row{margin:12px 0}.caixa h3{font-size:16px;margin:18px 0 6px}.caixa select{padding:9px;border:1px solid #cad9df;border-radius:8px;background:white;font:inherit}.caixa table{border-collapse:collapse;width:100%;font-size:14px}.caixa td,.caixa th{text-align:right;padding:7px 8px;border-bottom:1px solid #edf1f2}.caixa td:first-child,.caixa th:first-child{text-align:left;overflow-wrap:anywhere;min-width:190px}.caixa th{background:#edf5f4;color:#17475a}.caixa .rolar{overflow:auto;max-height:380px}
+#cont{margin:18px 0;background:#fff;border:1px solid #d4e1e3;padding:16px;border-radius:14px}
+#cont>summary{font-size:18px;font-weight:650}#cont .row{margin:12px 0}
+#cont select,#cont input[type=number]{padding:9px;border:1px solid #cad9df;border-radius:8px;background:white;font:inherit;max-width:100%}
+#cont h3{font-size:17px;margin:22px 0 8px}#cont table{border-collapse:collapse;width:100%;font-size:14px}
+#cont td,#cont th{text-align:right;padding:7px 8px;border-bottom:1px solid #edf1f2;vertical-align:top}
+#cont td:first-child,#cont th:first-child{text-align:left;overflow-wrap:break-word;min-width:170px}#cont progress{accent-color:#08695e}#cont th{background:#edf5f4;color:#17475a}
+#cont .rolar{overflow:auto;max-height:430px}#cont td.txt{text-align:left;overflow-wrap:anywhere;min-width:220px}
+#passos{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0;border-bottom:1px solid #d4e1e3;padding-bottom:12px}
+#passos button[aria-selected=true]{background:#112f43;color:white}
+#cont .cat{border:1px solid #dce4e8;border-radius:12px;padding:12px 14px;margin:10px 0}
+#cont .cat textarea,#cont .largo{width:100%;min-height:64px;font-size:14px}#cont .cat .row{margin:4px 0}
+#cont .letra{width:56px;text-align:center;font-weight:700;text-transform:uppercase}
+#item{border:1px solid #cfdde1;border-radius:14px;padding:18px;margin:12px 0}
+#item .fala{font-size:18px;white-space:pre-wrap;overflow-wrap:anywhere;color:#142f42;max-height:340px;overflow:auto}
+#item .ctx{background:#f1f5f7;border-radius:10px;padding:10px 12px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:160px;overflow:auto}
+#botoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}#botoes button{text-align:left}#botoes button.on{background:#08695e;color:white}
+#emo{border-top:1px solid #dce4e8;margin-top:14px;padding-top:12px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{padding:7px 11px}.chips button.on{background:#08695e;color:white}#botoes b{display:inline-block;min-width:22px}#cont mark{background:#ffe08a}#cont .aviso{background:#fff5dd;border-radius:9px;padding:10px 12px;font-size:14px;color:#5c4300}
+#cont progress{width:100%;height:10px}#fig{width:100%;max-width:900px;height:auto;display:block}#cont [role=status]{min-height:22px;color:#07645b;font-weight:600}
+</style>
+<details id=cont><summary>Análise de conteúdo: livro de códigos, amostra, concordância, resultados e emoções</summary>
+<div id=passos role=tablist aria-label="Etapas da análise de conteúdo"></div><p id=acmsg role=status></p><div id=passo></div></details>
+<input type=file id=acfile hidden>
 <header><input id=query placeholder="Buscar termo, código, nota ou vídeo" aria-label="Busca"><button id=clear>Limpar</button><button id=prev>Anterior</button><span id=page></span><button id=next>Próxima</button></header>
 <div id=match></div><div id=pills></div><div id=cards></div></main>
 <script src="nucleo.js"></script><script src="model.js"></script>
@@ -137,7 +176,7 @@ async function openData(f){
  el('err').textContent='Lendo arquivo…'
  const raw=await f.text()
  const parsed=ext==='json'?JSON.parse(raw.replace(/^\uFEFF/,'')):null
- loadRows(importar(raw,ext),f.name,parsed?.metodo)
+ loadRows(importar(raw,ext),f.name,parsed?.metodo,parsed?.conteudo,parsed?.periodo)
  }catch(e){report(e)}
 }
 el('file').onchange=e=>{openData(e.target.files[0]);e.target.value=''}
@@ -155,14 +194,17 @@ el('demo').onclick=()=>loadRows([
  ['O que fez você mudar?','4',''],
  ['Uma oficina sobre leitura crítica foi o primeiro passo.','4','Aprendizagem']
 ].map(([texto,idPai,codigo],i)=>({texto,idPai,codigo,videoId:'Oficina',id:String(i+1),autor:'Pessoa '+i})),'Educação digital · Exemplo fictício')
-let db=corpus([]),offset=0,hits=[],dirty=false
+let full=null,periodo={de:'',ate:''},db=corpus([]),offset=0,hits=[],dirty=false
 let method=null
-function loadRows(rows,title='Coleta do YouTube',metadata=null){
+function loadRows(rows,title='Coleta do YouTube',metadata=null,conteudo=null,per=null){
  el('err').textContent=''
  try{const next=corpus(rows);if(!next.rows.length)return alert('Nenhum comentário disponível.')
  if(dirty&&!confirm('Substituir anotações não salvas?'))return
  method=metadata;el('method').hidden=!method;el('report').textContent=method?JSON.stringify(method,null,2):''
- invalidate();el('lex').open=false;el('scope').value='all';db=next;dirty=false;el('name').textContent=title;el('resume').disabled=false;codes();el('query').value='';filter();show(2)}catch(e){alert(e.message)}
+ invalidate();el('lex').open=false;el('scope').value='all';full=next;dirty=false;periodo={de:/^\d{4}-\d\d-\d\d$/.test(per?.de)?per.de:'',ate:/^\d{4}-\d\d-\d\d$/.test(per?.ate)?per.ate:''};db=recortar(full,periodo.de,periodo.ate);if(!db.rows.length){db=full;periodo={de:'',ate:''}}
+ const vids=new Map((metadata?.videos||[]).map(v=>[v.id,v]));for(const c of full.rows){const v=vids.get(c.videoId);if(v){c.titulo||=v.title||'';c.canal||=v.channel||''}}
+ Conteudo.abrir(conteudo);if(!conteudo)for(const v of metadata?.videos||[])Conteudo.video(v.id,{titulo:v.title||'',canal:v.channel||'',...(Number.isFinite(v.views)?{vis:v.views}:{}),...(Number.isFinite(v.likes)?{curt:v.likes}:{})});
+ telaPeriodo();el('reac').open=false;el('name').textContent=title;el('resume').disabled=false;codes();el('query').value='';filter();show(2)}catch(e){alert(e.message)}
 }
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
 window.addEventListener('message',e=>{
@@ -170,7 +212,7 @@ window.addEventListener('message',e=>{
  if(e.data?.kind==='links'&&e.source===frames[0].contentWindow){
  if(!e.data.ids.length)return alert('Selecione pelo menos um vídeo.')
  frames[1].contentWindow.postMessage({kind:'links',ids:e.data.ids},'*');show(1)}
- if(e.data?.kind==='rows')loadRows(e.data.rows)
+ if(e.data?.kind==='rows')loadRows(e.data.rows,'Coleta do YouTube',e.data.videos?.length?{coleta:new Date().toISOString(),...(e.data.periodo||{}),videos:e.data.videos}:null)
 })
 const normal=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 function filter(){if(el('scope').value==='hits')invalidate();offset=0;const q=normal(el('query').value.trim())
@@ -195,7 +237,7 @@ function codes(){
 }
 el('clear').onclick=()=>{el('query').value='';filter()}
 function draw(){
- el('stats').textContent=db.rows.length+' mensagens • '+db.groups.size+' conversas • '+db.duplicates+' duplicatas removidas • '+db.orphans+' respostas sem origem • '+hits.length+' em exibição'
+ el('stats').textContent=db.rows.length+' mensagens • '+db.groups.size+' conversas • '+db.duplicates+' duplicatas removidas • '+db.orphans+' respostas sem origem • '+hits.length+' em exibição'+(nomePeriodo()?' • período '+nomePeriodo():'')
  el('page').textContent=(hits.length?offset/30+1:0)+' / '+Math.ceil(hits.length/30)
  el('prev').disabled=!offset;el('next').disabled=offset+30>=hits.length
  el('cards').replaceChildren()
@@ -208,8 +250,11 @@ function draw(){
  a.children[2].onchange=codes;el('cards').append(a)})}
 el('query').oninput=filter;el('prev').onclick=()=>{offset-=30;draw()};el('next').onclick=()=>{offset+=30;draw()}
 function download(name,s){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:({txt:'text/plain',csv:'text/csv',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',png:'image/png'})[name.split('.').pop()]||'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
-el('save').onclick=()=>{if(db.rows.length){download('analise.json',JSON.stringify({versao:2,metodo:method,comentarios:db.rows}));dirty=false}}
+el('save').onclick=()=>{if(db.rows.length){download('analise.json',JSON.stringify({versao:3,metodo:method,conteudo:Conteudo.estado(),periodo,comentarios:full.rows}));dirty=false}}
+el('previa').hidden=window===window.top&&/^(file|https?|tauri):$/.test(location.protocol)
 /*LEX*/
+/*CONTEUDO*/
+full=db
 filter()
 /*BUSCA*/
 /*FRAMES*/

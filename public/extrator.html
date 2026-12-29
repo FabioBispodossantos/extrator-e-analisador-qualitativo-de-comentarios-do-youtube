@@ -252,7 +252,8 @@ function vidId(s) {
 async function call(path, params) {
   const u = new URL(API + path);
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== '') u.searchParams.set(k, v);
-  const r = await fetch(u);
+  let r;
+  try { r = await fetch(u); } catch { const e = new Error('A conexão com o YouTube foi bloqueada antes de sair deste computador. Se o Vozes estiver aberto em uma pré-visualização (Claude, ChatGPT, e-mail), baixe o arquivo e abra-o no Chrome ou Edge. Se já estiver no navegador, confira a internet, o bloqueador de anúncios e o firewall da rede.'); e.reason = 'semConexao'; throw e; }
   const j = await r.json().catch(() => ({}));
   if (!r.ok) {
     const reason = j.error?.errors?.[0]?.reason || '';
@@ -324,7 +325,7 @@ $('go').onclick = async () => {
     if (stopFlag) break;
     all = all.filter(c => c.videoId !== ids[i]);
     try { await fetchVideo(ids[i], key, max, order, withR, i, ids.length); }
-    catch (e) { errors.push(`${ids[i]}: ${e.message}`); if (['quotaExceeded', 'keyInvalid', 'badRequest', 'accessNotConfigured', 'SERVICE_DISABLED', 'API_KEY_SERVICE_BLOCKED', 'API_KEY_HTTP_REFERRER_BLOCKED', 'ipRefererBlocked'].includes(e.reason)) break; }
+    catch (e) { errors.push(`${ids[i]}: ${e.message}`); if (['semConexao', 'quotaExceeded', 'keyInvalid', 'badRequest', 'accessNotConfigured', 'SERVICE_DISABLED', 'API_KEY_SERVICE_BLOCKED', 'API_KEY_HTTP_REFERRER_BLOCKED', 'ipRefererBlocked'].includes(e.reason)) break; }
   }
   $('go').disabled = false; $('stop').disabled = true; $('prog').style.width = '100%';
   const done = `${stopFlag ? 'Interrompido' : 'Concluído'}: ${fmt(all.length)} itens de ${Object.keys(videos).length} vídeo(s).`;
@@ -360,7 +361,7 @@ $('demo').onclick = () => {
 $('clear').onclick = () => { all = []; videos = {}; renderVids(); refresh(); setStatus('Resultados apagados.'); $('prog').style.width = '0'; };
 
 function renderVids() {
-  $('vids').innerHTML = Object.entries(videos).map(([id, v]) => `<span><b>${esc(v.title)}</b> · ${esc(v.channel)} · ${fmt(v.views)} views · ${fmt(v.comments)} comentários</span>`).join('');
+  $('vids').innerHTML = Object.entries(videos).map(([id, v]) => `<span><b>${esc(v.title)}</b> · ${esc(v.channel)} · ${fmt(v.views)} visualizações · ${fmt(v.likes)} curtidas · ${fmt(v.comments)} comentários</span>`).join('');
   const cur = $('fvid').value;
   $('fvid').innerHTML = '<option value="">Todos</option>' + Object.entries(videos).map(([id, v]) => `<option value="${esc(id)}">${esc(v.title.slice(0, 50))}</option>`).join('');
   $('fvid').value = cur in videos ? cur : '';

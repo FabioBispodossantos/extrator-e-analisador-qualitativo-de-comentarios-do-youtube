@@ -6,7 +6,7 @@ function corpus(data){
  for(const c of data){
   if(!c?.id||!c.videoId||typeof(c.texto??c.text)!=='string') throw Error('Registro sem id, videoId ou texto.')
   const id=str(c.id),v=str(c.videoId),k=JSON.stringify([v,id])
-  const row={videoId:v,id,idPai:str(c.idPai??c.parentId),texto:c.texto??c.text,autor:str(c.autor??c.author),autorCanal:str(c.autorCanal??c.authorChannel),publicado:str(c.publicado??c.published),tipo:str(c.tipo??c.type),curtidas:Number(c.curtidas??c.likes)||0,codigo:str(c.codigo),memo:str(c.memo)}
+  const row={videoId:v,id,idPai:str(c.idPai??c.parentId),texto:c.texto??c.text,autor:str(c.autor??c.author),autorCanal:str(c.autorCanal??c.authorChannel),publicado:str(c.publicado??c.published),tipo:str(c.tipo??c.type),curtidas:Number(c.curtidas??c.likes)||0,codigo:str(c.codigo),memo:str(c.memo),titulo:str(c.titulo??c.videoTitulo??c.videoTitle),canal:str(c.canal),caso:str(c.caso),grupo:str(c.grupo)}
   if(seen.has(k)){if(seen.get(k).texto!==row.texto)throw Error("Mesmo ID com textos distintos. Confira o lote.");duplicates++;continue}
   seen.set(k,row)
  }
@@ -44,8 +44,8 @@ function importar(raw,ext='txt',source='Local'){
     if(row.length!==cols.length)throw Error('Quantidade de colunas diferente no registro '+(rows.length+1)+'. Confira as aspas e o separador.')
     const get=(...names)=>{for(const n of names){const j=cols.indexOf(n);if(j>=0)return row[j]}return ''}
     const texto=get('texto','text','comentario','comment','textdisplay','textoriginal','conteudo')
-    if(!texto.trim())throw Error('Texto vazio no registro '+(rows.length+1))
-    rows.push({texto,videoId:get('videoid','iddovideo','video')||source,id:get('id','iddocomentario','commentid')||'L'+(rows.length+1),idPai:get('idpai','parentid','respondea'),codigo:get('codigo','code'),memo:get('nota','memo'),autor:get('autor','author','participante'),publicado:get('publicadoemutc','publicado','published','publishedat'),tipo:get('tipo','type'),curtidas:get('curtidas','likes')})
+    if(!texto.trim()&&!get('id','iddocomentario','commentid'))throw Error('Texto vazio no registro '+(rows.length+1))
+    rows.push({texto,videoId:get('videoid','iddovideo','video')||source,id:get('id','iddocomentario','commentid')||'L'+(rows.length+1),idPai:get('idpai','parentid','respondea'),codigo:get('codigo','code'),memo:get('nota','memo'),autor:get('autor','author','participante'),publicado:get('publicadoemutc','publicado','published','publishedat','datadocomentario'),tipo:get('tipo','type'),curtidas:get('curtidas','likes'),titulo:get('titulo','videotitle','titulodovideo')||(get('iddovideo')&&get('video')),canal:get('canal'),caso:get('casoderepercussao','caso'),grupo:get('grupo')})
    }
   }
   row=[]

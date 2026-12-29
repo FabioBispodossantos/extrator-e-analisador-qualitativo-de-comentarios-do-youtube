@@ -1,11 +1,12 @@
 ;(()=>{
  const local='http://127.0.0.1:47831'
  const apiRoot=location.origin===local?'':local
- const fields=['subject','from','to','limit','findBtn','collect','selectAll']
+ const fields=['subject','homeKey','from','to','limit','findBtn','collect','selectAll']
  const today=new Date()
  el('to').value=today.toISOString().slice(0,10)
  el('from').value=new Date(today-365*86400000).toISOString().slice(0,10)
  let run=null,items=[],search=null
+ try{el('homeKey').value=localStorage.getItem('prv_chave')||''}catch{}
  const notice=t=>el('notice').textContent=t
  function busy(isBusy){
   fields.forEach(id=>el(id).disabled=isBusy)
@@ -15,14 +16,30 @@
  }
  el('stopFetch').onclick=()=>run?.abort()
  const budget=b=>{if(b)el('budget').textContent='Saldo local de hoje · '+b.buscas+' buscas e '+b.consultas+' chamadas de comentários. O saldo do Google pode ser menor.'}
+ // Com chave própria, consulta o YouTube direto do navegador, sem o servidor local.
+ async function direto(action,body,chave){
+  const c=new PesquisaYT.Cliente({chave,sinal:run.signal})
+  if(action==='buscar'){
+   const r=await c.buscar({termos:[body.q],de:body.from,ate:body.to,paginas:1})
+   if(!r.videos.length&&r.erros.length)throw Error(r.erros.join(' '))
+   return {videos:r.videos.filter(v=>v.publicado.slice(0,10)>=body.from&&v.publicado.slice(0,10)<=body.to).map(v=>({id:v.id,title:v.titulo,channel:v.canal,date:v.publicado.slice(0,10),views:v.visualizacoes,likes:v.curtidas})),more:r.videos.length>=50}
+  }
+  const comments=[];let warning=''
+  try{await c.comentarios(body.videoId,{max:body.max,respostas:true,ordem:'time',aoReceber:l=>comments.push(...l)})}
+  catch(e){if(!comments.length){const x=Error(e.message);x.skip=!e.fatal&&e.motivo!=='interrompido'&&e.motivo!=='rede';throw x}warning=e.message}
+  return {comments,warning,limit:comments.length>=body.max}
+ }
  async function request(action,body){
+  const chave=el('homeKey').value.trim()
+  if(chave)return direto(action,body,chave)
   let response
   try{
    response=await fetch(apiRoot+'/api/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Vozes':'1'},body:JSON.stringify(body),signal:run.signal,redirect:'error',credentials:'omit'})
   }catch(e){
    if(run.signal.aborted)throw Error('Coleta interrompida.')
    el('helpServer').hidden=false
-   throw Error('Servidor local indisponível. Abra o Vozes pelo pacote do servidor.')
+   el('homeKey').focus()
+   throw Error('O servidor local não está aberto. Cole sua chave do YouTube no campo acima e clique em Pesquisar de novo, ou abra Iniciar.cmd.')
   }
   const data=await response.json()
   if(!response.ok){const err=Error(data.error||'Falha na consulta.');err.skip=response.status===409;throw err}
@@ -45,7 +62,7 @@
     label.style.cssText='display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid #e1ebef;cursor:pointer'
     check.type='checkbox';check.checked=i===0
     const name=document.createElement('b'),by=document.createElement('small')
-    name.textContent=v.title;by.textContent=v.channel+' · '+v.date.split('-').reverse().join('/')+' · '+v.id
+    name.textContent=v.title;by.textContent=v.channel+' · '+v.date.split('-').reverse().join('/')+(Number.isFinite(v.likes)?' · '+v.likes.toLocaleString('pt-BR')+' curtidas':'')+' · '+v.id
     by.style.display='block';span.append(name,by);label.append(check,span);el('choices').append(label)
    }
    el('results').hidden=!items.length

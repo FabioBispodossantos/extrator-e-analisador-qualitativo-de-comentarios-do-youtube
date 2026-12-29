@@ -91,7 +91,7 @@
   const IMPRENSA = ['globo', 'g1', 'jornal*', 'record*', 'sbt*', 'band', 'bandnews*', 'cnn*', 'tv brasil', 'tv cultura', 'metropoles', 'uol', 'bbc*', 'jovem pan*', 'estadao', 'folha*', 'veja', 'r7', 'correio*', 'noticia*', 'news', 'tv senado', 'tv camara', 'agencia brasil', 'reuters', 'associated press', 'al jazeera*', 'dw*', 'euronews*', 'rtp*', 'the new york times', 'the guardian', 'el pais', 'le monde', 'france 24*', 'gazeta*', 'diario*', 'tribuna*', 'reporter*', 'globonews', 'poder360', 'exame', 'infomoney', 'nexo jornal', 'intercept*', 'piaui', 'agencia publica', 'telejornal*', 'canal rural', 'tv pajucara', 'times brasil*', 'cnbc*', 'agencia infra', 'agencia eixos', 'rede tv*', 'redetv*', 'tv gazeta*', 'cbn*', 'tv meio norte', 'rba tv*'];
 
   /** Aplica filtros e categorias definidos pelo pesquisador. Não altera a lista recebida. */
-  function classificar(videos, { incluir = '', excluir = '', categorias = '', imprensa = IMPRENSA, idioma = '' } = {}) {
+  function classificar(videos, { incluir = '', excluir = '', categorias = '', imprensa = IMPRENSA, idioma = '', de = '', ate = '' } = {}) {
     const inc = listar(incluir), exc = listar(excluir), cats = lerCategorias(categorias), imp = listar(imprensa);
     return videos.map(v => {
       const txt = v.titulo + ' \n ' + v.descricao;
@@ -99,7 +99,8 @@
         categorias: cats.filter(c => c.termos.some(t => contem(txt, t))).map(c => c.nome).join(' | '),
         canalImprensa: imp.some(t => contem(v.canal, t)),
         // sem idioma declarado no YouTube, o vídeo é mantido
-        passaFiltro: (!idioma || !v.idioma || v.idioma.toLowerCase().split('-')[0] === idioma) && (!inc.length || inc.some(t => contem(txt, t))) && !exc.some(t => contem(txt, t)),
+        noPeriodo: v.termos === 'link informado' || !v.publicado || ((!de || v.publicado.slice(0, 10) >= de) && (!ate || v.publicado.slice(0, 10) <= ate)),
+        passaFiltro: (v.termos === 'link informado' || !v.publicado || ((!de || v.publicado.slice(0, 10) >= de) && (!ate || v.publicado.slice(0, 10) <= ate))) && (!idioma || !v.idioma || v.idioma.toLowerCase().split('-')[0] === idioma) && (!inc.length || inc.some(t => contem(txt, t))) && !exc.some(t => contem(txt, t)),
       });
     });
   }
@@ -123,7 +124,7 @@
         catch (e) {
           if (this.sinal && this.sinal.aborted) throw new ErroAPI('Interrompido.', 'interrompido');
           if (t < 2) { await new Promise(ok => setTimeout(ok, this.espera * 2 ** t)); continue; }
-          throw new ErroAPI('Sem conexão com a API do YouTube. Verifique sua internet.', 'rede');
+          throw new ErroAPI('Sem conexão com a API do YouTube. Se o Vozes estiver em uma pré-visualização (Claude, ChatGPT, e-mail), baixe o arquivo e abra-o no Chrome ou Edge. No navegador, confira a internet, o bloqueador de anúncios e o firewall da rede.', 'rede');
         }
         if (r.ok) return j;
         if (r.status >= 500 && t < 2) { await new Promise(ok => setTimeout(ok, this.espera * 2 ** t)); continue; }

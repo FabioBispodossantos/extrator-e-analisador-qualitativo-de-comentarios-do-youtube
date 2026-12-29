@@ -52,7 +52,7 @@ function make({key,file,transport=fetch,limits={search:90,other:9000},now=()=>ne
    let calls=0
    const client=new Cliente({chave:'local',sinal:signal})
    client.chamar=async(route,params)=>{
-    if(!['search','comments','commentThreads'].includes(route))throw new Failure(400,'Método inválido.')
+    if(!['search','videos','comments','commentThreads'].includes(route))throw new Failure(400,'Método inválido.')
     if(++calls>60)throw new Failure(429,'Coleta parcial. Limite de 60 chamadas por vídeo.')
     const url=new URL('https://www.googleapis.com/youtube/v3/'+route)
     for(const [k,v] of Object.entries(params))if(v!==undefined&&v!=='')url.searchParams.set(k,v)
@@ -72,7 +72,9 @@ function make({key,file,transport=fetch,limits={search:90,other:9000},now=()=>ne
     const {q,from,to}=form||{}
     if(typeof q!=='string'||!q.trim()||q.length>160||!validDate(from)||!validDate(to)||from>to||from<'2005-01-01'||to>'9998-12-31')throw new Failure(400,'Confira o assunto e o período.')
     const data=await client.chamar('search',{part:'snippet',type:'video',q:q.trim(),order:'relevance',maxResults:25,publishedAfter:from+'T00:00:00Z',publishedBefore:new Date(Date.parse(to)+86400000).toISOString()})
-    return json(200,{videos:(data.items||[]).filter(v=>v.id?.videoId&&v.snippet.publishedAt.slice(0,10)>=from&&v.snippet.publishedAt.slice(0,10)<=to).map(v=>({id:v.id.videoId,title:v.snippet.title,channel:v.snippet.channelTitle,date:v.snippet.publishedAt.slice(0,10)})),more:!!data.nextPageToken,balance:balance()})
+    const nums=new Map()
+    try{for(const v of await client.detalhes((data.items||[]).map(v=>v.id?.videoId).filter(Boolean)))nums.set(v.id,{views:v.visualizacoes,likes:v.curtidas})}catch(e){if(signal.aborted)throw e}
+    return json(200,{videos:(data.items||[]).filter(v=>v.id?.videoId&&v.snippet.publishedAt.slice(0,10)>=from&&v.snippet.publishedAt.slice(0,10)<=to).map(v=>({id:v.id.videoId,title:v.snippet.title,channel:v.snippet.channelTitle,date:v.snippet.publishedAt.slice(0,10),...nums.get(v.id.videoId)})),more:!!data.nextPageToken,balance:balance()})
    }
    const {videoId,max}=form||{}
    if(typeof videoId!=='string'||!/^[-_a-zA-Z0-9]{11}$/.test(videoId)||![100,500,1000].includes(max))throw new Failure(400,'Vídeo ou limite inválido.')

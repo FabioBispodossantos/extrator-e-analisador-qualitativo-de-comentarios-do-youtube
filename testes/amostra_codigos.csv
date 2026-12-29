@@ -1,0 +1,481 @@
+n,id_comentario,id_video,grupo,tipo,codigo,recodificacao_cega
+1,TESTE1,FICTICIO1,Medida protetiva / monitoração eletrônica,comentário,N,
+2,TESTE2,FICTICIO2,Medida protetiva / monitoração eletrônica,resposta,N,
+3,TESTE3,FICTICIO3,Tentativa de feminicídio,comentário,N,
+4,TESTE4,FICTICIO4,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+5,TESTE5,FICTICIO5,Violência física e doméstica,resposta,N,
+6,TESTE6,FICTICIO6,Medida protetiva / monitoração eletrônica,comentário,N,
+7,TESTE7,FICTICIO7,Medida protetiva / monitoração eletrônica,comentário,N,
+8,TESTE8,FICTICIO8,Outros temas relacionados,resposta,N,
+9,TESTE9,FICTICIO9,Tentativa de feminicídio,resposta,N,
+10,TESTE10,FICTICIO10,Tentativa de feminicídio,comentário,C,
+11,TESTE11,FICTICIO11,Outros temas relacionados,resposta,N,
+12,TESTE12,FICTICIO12,Violência física e doméstica,resposta,N,
+13,TESTE13,FICTICIO13,Tentativa de feminicídio,comentário,X,
+14,TESTE14,FICTICIO14,Outros temas relacionados,comentário,N,
+15,TESTE15,FICTICIO15,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+16,TESTE16,FICTICIO16,Medida protetiva / monitoração eletrônica,comentário,V,
+17,TESTE17,FICTICIO17,Violência física e doméstica,comentário,N,
+18,TESTE18,FICTICIO18,Tentativa de feminicídio,resposta,V,
+19,TESTE19,FICTICIO19,Medida protetiva / monitoração eletrônica,comentário,N,
+20,TESTE20,FICTICIO20,Tentativa de feminicídio,resposta,N,
+21,TESTE21,FICTICIO21,Violência física e doméstica,comentário,N,
+22,TESTE22,FICTICIO22,Caso de repercussão nacional,comentário,N,N
+23,TESTE23,FICTICIO23,Medida protetiva / monitoração eletrônica,comentário,N,N
+24,TESTE24,FICTICIO24,Medida protetiva / monitoração eletrônica,comentário,N,
+25,TESTE25,FICTICIO25,Feminicídio por parceiro ou ex-parceiro,comentário,X,
+26,TESTE26,FICTICIO26,Medida protetiva / monitoração eletrônica,resposta,N,N
+27,TESTE27,FICTICIO27,Tentativa de feminicídio,resposta,N,
+28,TESTE28,FICTICIO28,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+29,TESTE29,FICTICIO29,Outros temas relacionados,comentário,N,
+30,TESTE30,FICTICIO30,Violência física e doméstica,resposta,N,N
+31,TESTE31,FICTICIO31,Medida protetiva / monitoração eletrônica,comentário,N,
+32,TESTE32,FICTICIO32,Outros temas relacionados,comentário,N,
+33,TESTE33,FICTICIO33,Medida protetiva / monitoração eletrônica,comentário,N,
+34,TESTE34,FICTICIO34,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+35,TESTE35,FICTICIO35,Medida protetiva / monitoração eletrônica,resposta,N,N
+36,TESTE36,FICTICIO36,Caso de repercussão nacional,resposta,N,
+37,TESTE37,FICTICIO37,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+38,TESTE38,FICTICIO38,Outros temas relacionados,resposta,N,N
+39,TESTE39,FICTICIO39,Feminicídio por parceiro ou ex-parceiro,resposta,N,
+40,TESTE40,FICTICIO40,Caso de repercussão nacional,comentário,N,
+41,TESTE41,FICTICIO41,Caso de repercussão nacional,comentário,N,
+42,TESTE42,FICTICIO42,Caso de repercussão nacional,resposta,N,
+43,TESTE43,FICTICIO43,Caso de repercussão nacional,resposta,N,N
+44,TESTE44,FICTICIO44,Tentativa de feminicídio,comentário,X,
+45,TESTE45,FICTICIO45,Caso de repercussão nacional,comentário,N,
+46,TESTE46,FICTICIO46,Feminicídio por parceiro ou ex-parceiro,comentário,N,N
+47,TESTE47,FICTICIO47,Medida protetiva / monitoração eletrônica,comentário,N,
+48,TESTE48,FICTICIO48,Outros temas relacionados,comentário,N,
+49,TESTE49,FICTICIO49,Outros temas relacionados,comentário,N,
+50,TESTE50,FICTICIO50,Caso de repercussão nacional,comentário,N,N
+51,TESTE51,FICTICIO51,Outros temas relacionados,comentário,N,
+52,TESTE52,FICTICIO52,Medida protetiva / monitoração eletrônica,comentário,N,
+53,TESTE53,FICTICIO53,Violência física e doméstica,resposta,N,N
+54,TESTE54,FICTICIO54,Feminicídio por parceiro ou ex-parceiro,resposta,N,
+55,TESTE55,FICTICIO55,Outros temas relacionados,resposta,N,N
+56,TESTE56,FICTICIO56,Outros temas relacionados,comentário,N,
+57,TESTE57,FICTICIO57,Violência física e doméstica,resposta,N,N
+58,TESTE58,FICTICIO58,Medida protetiva / monitoração eletrônica,comentário,N,
+59,TESTE59,FICTICIO59,Outros temas relacionados,comentário,N,
+60,TESTE60,FICTICIO60,Violência física e doméstica,resposta,N,N
+61,TESTE61,FICTICIO61,Medida protetiva / monitoração eletrônica,comentário,N,
+62,TESTE62,FICTICIO62,Feminicídio por parceiro ou ex-parceiro,resposta,C,
+63,TESTE63,FICTICIO63,Outros temas relacionados,resposta,N,
+64,TESTE64,FICTICIO64,Outros temas relacionados,comentário,O,
+65,TESTE65,FICTICIO65,Outros temas relacionados,resposta,X,
+66,TESTE66,FICTICIO66,Violência física e doméstica,comentário,X,
+67,TESTE67,FICTICIO67,Violência física e doméstica,resposta,V,
+68,TESTE68,FICTICIO68,Caso de repercussão nacional,resposta,N,
+69,TESTE69,FICTICIO69,Caso de repercussão nacional,comentário,K,K
+70,TESTE70,FICTICIO70,Feminicídio por parceiro ou ex-parceiro,resposta,N,
+71,TESTE71,FICTICIO71,Violência física e doméstica,resposta,N,
+72,TESTE72,FICTICIO72,Medida protetiva / monitoração eletrônica,resposta,N,N
+73,TESTE73,FICTICIO73,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+74,TESTE74,FICTICIO74,Outros temas relacionados,comentário,N,
+75,TESTE75,FICTICIO75,Tentativa de feminicídio,resposta,X,
+76,TESTE76,FICTICIO76,Caso de repercussão nacional,resposta,N,
+77,TESTE77,FICTICIO77,Medida protetiva / monitoração eletrônica,comentário,N,
+78,TESTE78,FICTICIO78,Tentativa de feminicídio,comentário,N,
+79,TESTE79,FICTICIO79,Outros temas relacionados,comentário,N,
+80,TESTE80,FICTICIO80,Tentativa de feminicídio,comentário,N,
+81,TESTE81,FICTICIO81,Outros temas relacionados,comentário,N,
+82,TESTE82,FICTICIO82,Feminicídio por parceiro ou ex-parceiro,comentário,K,
+83,TESTE83,FICTICIO83,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+84,TESTE84,FICTICIO84,Medida protetiva / monitoração eletrônica,resposta,N,
+85,TESTE85,FICTICIO85,Medida protetiva / monitoração eletrônica,comentário,N,N
+86,TESTE86,FICTICIO86,Tentativa de feminicídio,comentário,N,N
+87,TESTE87,FICTICIO87,Tentativa de feminicídio,comentário,N,
+88,TESTE88,FICTICIO88,Tentativa de feminicídio,comentário,N,
+89,TESTE89,FICTICIO89,Caso de repercussão nacional,comentário,N,
+90,TESTE90,FICTICIO90,Caso de repercussão nacional,resposta,N,N
+91,TESTE91,FICTICIO91,Caso de repercussão nacional,comentário,N,N
+92,TESTE92,FICTICIO92,Medida protetiva / monitoração eletrônica,comentário,N,N
+93,TESTE93,FICTICIO93,Tentativa de feminicídio,comentário,N,
+94,TESTE94,FICTICIO94,Outros temas relacionados,resposta,N,
+95,TESTE95,FICTICIO95,Violência física e doméstica,comentário,C,C
+96,TESTE96,FICTICIO96,Violência física e doméstica,resposta,N,
+97,TESTE97,FICTICIO97,Medida protetiva / monitoração eletrônica,resposta,V,
+98,TESTE98,FICTICIO98,Tentativa de feminicídio,comentário,N,N
+99,TESTE99,FICTICIO99,Outros temas relacionados,comentário,N,
+100,TESTE100,FICTICIO100,Tentativa de feminicídio,resposta,N,
+101,TESTE101,FICTICIO101,Outros temas relacionados,comentário,N,
+102,TESTE102,FICTICIO102,Medida protetiva / monitoração eletrônica,resposta,N,
+103,TESTE103,FICTICIO103,Tentativa de feminicídio,resposta,N,
+104,TESTE104,FICTICIO104,Caso de repercussão nacional,resposta,N,N
+105,TESTE105,FICTICIO105,Feminicídio por parceiro ou ex-parceiro,comentário,X,
+106,TESTE106,FICTICIO106,Violência física e doméstica,resposta,N,
+107,TESTE107,FICTICIO107,Caso de repercussão nacional,comentário,N,
+108,TESTE108,FICTICIO108,Violência física e doméstica,resposta,N,
+109,TESTE109,FICTICIO109,Outros temas relacionados,resposta,N,
+110,TESTE110,FICTICIO110,Caso de repercussão nacional,comentário,N,N
+111,TESTE111,FICTICIO111,Feminicídio por parceiro ou ex-parceiro,resposta,V,
+112,TESTE112,FICTICIO112,Outros temas relacionados,resposta,N,
+113,TESTE113,FICTICIO113,Violência física e doméstica,comentário,V,
+114,TESTE114,FICTICIO114,Caso de repercussão nacional,comentário,N,N
+115,TESTE115,FICTICIO115,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+116,TESTE116,FICTICIO116,Medida protetiva / monitoração eletrônica,comentário,N,
+117,TESTE117,FICTICIO117,Violência física e doméstica,resposta,N,N
+118,TESTE118,FICTICIO118,Violência física e doméstica,comentário,N,
+119,TESTE119,FICTICIO119,Violência física e doméstica,comentário,N,
+120,TESTE120,FICTICIO120,Medida protetiva / monitoração eletrônica,comentário,K,
+121,TESTE121,FICTICIO121,Feminicídio por parceiro ou ex-parceiro,resposta,V,
+122,TESTE122,FICTICIO122,Caso de repercussão nacional,comentário,N,
+123,TESTE123,FICTICIO123,Feminicídio por parceiro ou ex-parceiro,comentário,N,N
+124,TESTE124,FICTICIO124,Violência física e doméstica,resposta,N,
+125,TESTE125,FICTICIO125,Feminicídio por parceiro ou ex-parceiro,resposta,N,
+126,TESTE126,FICTICIO126,Violência física e doméstica,comentário,N,
+127,TESTE127,FICTICIO127,Medida protetiva / monitoração eletrônica,comentário,C,C
+128,TESTE128,FICTICIO128,Medida protetiva / monitoração eletrônica,comentário,N,
+129,TESTE129,FICTICIO129,Tentativa de feminicídio,resposta,O,
+130,TESTE130,FICTICIO130,Outros temas relacionados,comentário,N,
+131,TESTE131,FICTICIO131,Outros temas relacionados,comentário,N,N
+132,TESTE132,FICTICIO132,Violência física e doméstica,comentário,V,
+133,TESTE133,FICTICIO133,Medida protetiva / monitoração eletrônica,comentário,N,N
+134,TESTE134,FICTICIO134,Caso de repercussão nacional,resposta,X,
+135,TESTE135,FICTICIO135,Medida protetiva / monitoração eletrônica,comentário,N,
+136,TESTE136,FICTICIO136,Tentativa de feminicídio,comentário,N,N
+137,TESTE137,FICTICIO137,Medida protetiva / monitoração eletrônica,comentário,N,
+138,TESTE138,FICTICIO138,Medida protetiva / monitoração eletrônica,comentário,N,N
+139,TESTE139,FICTICIO139,Tentativa de feminicídio,comentário,N,
+140,TESTE140,FICTICIO140,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+141,TESTE141,FICTICIO141,Outros temas relacionados,comentário,X,X
+142,TESTE142,FICTICIO142,Caso de repercussão nacional,resposta,V,V
+143,TESTE143,FICTICIO143,Medida protetiva / monitoração eletrônica,comentário,N,N
+144,TESTE144,FICTICIO144,Violência física e doméstica,comentário,N,
+145,TESTE145,FICTICIO145,Outros temas relacionados,resposta,N,
+146,TESTE146,FICTICIO146,Caso de repercussão nacional,resposta,N,
+147,TESTE147,FICTICIO147,Caso de repercussão nacional,comentário,N,
+148,TESTE148,FICTICIO148,Tentativa de feminicídio,resposta,N,
+149,TESTE149,FICTICIO149,Caso de repercussão nacional,comentário,N,
+150,TESTE150,FICTICIO150,Outros temas relacionados,comentário,N,
+151,TESTE151,FICTICIO151,Violência física e doméstica,comentário,N,
+152,TESTE152,FICTICIO152,Feminicídio por parceiro ou ex-parceiro,resposta,N,N
+153,TESTE153,FICTICIO153,Outros temas relacionados,comentário,N,
+154,TESTE154,FICTICIO154,Medida protetiva / monitoração eletrônica,comentário,N,
+155,TESTE155,FICTICIO155,Medida protetiva / monitoração eletrônica,comentário,N,
+156,TESTE156,FICTICIO156,Violência física e doméstica,comentário,N,N
+157,TESTE157,FICTICIO157,Medida protetiva / monitoração eletrônica,comentário,N,
+158,TESTE158,FICTICIO158,Outros temas relacionados,comentário,O,O
+159,TESTE159,FICTICIO159,Tentativa de feminicídio,resposta,N,N
+160,TESTE160,FICTICIO160,Medida protetiva / monitoração eletrônica,comentário,N,
+161,TESTE161,FICTICIO161,Violência física e doméstica,comentário,N,N
+162,TESTE162,FICTICIO162,Caso de repercussão nacional,comentário,N,
+163,TESTE163,FICTICIO163,Caso de repercussão nacional,resposta,N,
+164,TESTE164,FICTICIO164,Caso de repercussão nacional,comentário,N,N
+165,TESTE165,FICTICIO165,Tentativa de feminicídio,resposta,N,
+166,TESTE166,FICTICIO166,Violência física e doméstica,resposta,N,
+167,TESTE167,FICTICIO167,Violência física e doméstica,resposta,N,
+168,TESTE168,FICTICIO168,Violência física e doméstica,comentário,N,
+169,TESTE169,FICTICIO169,Outros temas relacionados,comentário,C,C
+170,TESTE170,FICTICIO170,Feminicídio por parceiro ou ex-parceiro,resposta,C,C
+171,TESTE171,FICTICIO171,Outros temas relacionados,resposta,N,N
+172,TESTE172,FICTICIO172,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+173,TESTE173,FICTICIO173,Tentativa de feminicídio,resposta,N,
+174,TESTE174,FICTICIO174,Outros temas relacionados,comentário,N,N
+175,TESTE175,FICTICIO175,Violência física e doméstica,resposta,N,N
+176,TESTE176,FICTICIO176,Outros temas relacionados,comentário,N,
+177,TESTE177,FICTICIO177,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+178,TESTE178,FICTICIO178,Outros temas relacionados,comentário,N,
+179,TESTE179,FICTICIO179,Medida protetiva / monitoração eletrônica,comentário,N,
+180,TESTE180,FICTICIO180,Caso de repercussão nacional,comentário,N,
+181,TESTE181,FICTICIO181,Violência física e doméstica,resposta,N,
+182,TESTE182,FICTICIO182,Violência física e doméstica,comentário,N,
+183,TESTE183,FICTICIO183,Violência física e doméstica,comentário,N,
+184,TESTE184,FICTICIO184,Violência física e doméstica,resposta,N,
+185,TESTE185,FICTICIO185,Medida protetiva / monitoração eletrônica,comentário,N,N
+186,TESTE186,FICTICIO186,Outros temas relacionados,comentário,N,
+187,TESTE187,FICTICIO187,Feminicídio por parceiro ou ex-parceiro,resposta,N,
+188,TESTE188,FICTICIO188,Caso de repercussão nacional,comentário,N,
+189,TESTE189,FICTICIO189,Feminicídio por parceiro ou ex-parceiro,comentário,X,
+190,TESTE190,FICTICIO190,Violência física e doméstica,resposta,N,
+191,TESTE191,FICTICIO191,Medida protetiva / monitoração eletrônica,resposta,N,
+192,TESTE192,FICTICIO192,Tentativa de feminicídio,comentário,N,
+193,TESTE193,FICTICIO193,Caso de repercussão nacional,comentário,N,
+194,TESTE194,FICTICIO194,Medida protetiva / monitoração eletrônica,comentário,N,
+195,TESTE195,FICTICIO195,Feminicídio por parceiro ou ex-parceiro,comentário,C,
+196,TESTE196,FICTICIO196,Caso de repercussão nacional,resposta,N,
+197,TESTE197,FICTICIO197,Tentativa de feminicídio,comentário,N,
+198,TESTE198,FICTICIO198,Violência física e doméstica,resposta,N,
+199,TESTE199,FICTICIO199,Caso de repercussão nacional,resposta,N,
+200,TESTE200,FICTICIO200,Caso de repercussão nacional,comentário,N,
+201,TESTE201,FICTICIO201,Feminicídio por parceiro ou ex-parceiro,comentário,K,
+202,TESTE202,FICTICIO202,Violência física e doméstica,comentário,N,
+203,TESTE203,FICTICIO203,Feminicídio por parceiro ou ex-parceiro,resposta,C,C
+204,TESTE204,FICTICIO204,Outros temas relacionados,comentário,N,
+205,TESTE205,FICTICIO205,Feminicídio por parceiro ou ex-parceiro,resposta,N,
+206,TESTE206,FICTICIO206,Violência física e doméstica,comentário,N,
+207,TESTE207,FICTICIO207,Outros temas relacionados,resposta,N,
+208,TESTE208,FICTICIO208,Caso de repercussão nacional,resposta,N,N
+209,TESTE209,FICTICIO209,Medida protetiva / monitoração eletrônica,resposta,N,N
+210,TESTE210,FICTICIO210,Medida protetiva / monitoração eletrônica,comentário,K,
+211,TESTE211,FICTICIO211,Tentativa de feminicídio,comentário,N,
+212,TESTE212,FICTICIO212,Medida protetiva / monitoração eletrônica,resposta,N,N
+213,TESTE213,FICTICIO213,Outros temas relacionados,comentário,N,K
+214,TESTE214,FICTICIO214,Tentativa de feminicídio,resposta,N,
+215,TESTE215,FICTICIO215,Caso de repercussão nacional,comentário,N,
+216,TESTE216,FICTICIO216,Outros temas relacionados,comentário,N,
+217,TESTE217,FICTICIO217,Violência física e doméstica,resposta,N,N
+218,TESTE218,FICTICIO218,Caso de repercussão nacional,resposta,N,
+219,TESTE219,FICTICIO219,Feminicídio por parceiro ou ex-parceiro,resposta,N,N
+220,TESTE220,FICTICIO220,Outros temas relacionados,comentário,N,
+221,TESTE221,FICTICIO221,Outros temas relacionados,comentário,N,
+222,TESTE222,FICTICIO222,Violência física e doméstica,resposta,N,N
+223,TESTE223,FICTICIO223,Medida protetiva / monitoração eletrônica,comentário,N,
+224,TESTE224,FICTICIO224,Outros temas relacionados,comentário,N,
+225,TESTE225,FICTICIO225,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+226,TESTE226,FICTICIO226,Tentativa de feminicídio,comentário,N,
+227,TESTE227,FICTICIO227,Medida protetiva / monitoração eletrônica,comentário,V,
+228,TESTE228,FICTICIO228,Tentativa de feminicídio,comentário,N,N
+229,TESTE229,FICTICIO229,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+230,TESTE230,FICTICIO230,Tentativa de feminicídio,resposta,N,
+231,TESTE231,FICTICIO231,Outros temas relacionados,comentário,N,N
+232,TESTE232,FICTICIO232,Outros temas relacionados,comentário,N,
+233,TESTE233,FICTICIO233,Violência física e doméstica,resposta,N,
+234,TESTE234,FICTICIO234,Caso de repercussão nacional,comentário,N,
+235,TESTE235,FICTICIO235,Violência física e doméstica,comentário,N,
+236,TESTE236,FICTICIO236,Feminicídio por parceiro ou ex-parceiro,resposta,X,X
+237,TESTE237,FICTICIO237,Medida protetiva / monitoração eletrônica,resposta,N,X
+238,TESTE238,FICTICIO238,Tentativa de feminicídio,comentário,N,N
+239,TESTE239,FICTICIO239,Medida protetiva / monitoração eletrônica,resposta,N,N
+240,TESTE240,FICTICIO240,Outros temas relacionados,comentário,N,N
+241,TESTE241,FICTICIO241,Caso de repercussão nacional,comentário,N,
+242,TESTE242,FICTICIO242,Violência física e doméstica,resposta,N,N
+243,TESTE243,FICTICIO243,Outros temas relacionados,resposta,N,
+244,TESTE244,FICTICIO244,Violência física e doméstica,resposta,X,
+245,TESTE245,FICTICIO245,Tentativa de feminicídio,resposta,N,
+246,TESTE246,FICTICIO246,Feminicídio por parceiro ou ex-parceiro,resposta,O,
+247,TESTE247,FICTICIO247,Feminicídio por parceiro ou ex-parceiro,resposta,N,
+248,TESTE248,FICTICIO248,Caso de repercussão nacional,comentário,N,
+249,TESTE249,FICTICIO249,Caso de repercussão nacional,resposta,V,V
+250,TESTE250,FICTICIO250,Caso de repercussão nacional,comentário,C,
+251,TESTE251,FICTICIO251,Violência física e doméstica,resposta,V,
+252,TESTE252,FICTICIO252,Tentativa de feminicídio,comentário,N,
+253,TESTE253,FICTICIO253,Outros temas relacionados,resposta,N,
+254,TESTE254,FICTICIO254,Feminicídio por parceiro ou ex-parceiro,resposta,X,X
+255,TESTE255,FICTICIO255,Violência física e doméstica,comentário,N,
+256,TESTE256,FICTICIO256,Violência física e doméstica,comentário,N,N
+257,TESTE257,FICTICIO257,Caso de repercussão nacional,comentário,N,N
+258,TESTE258,FICTICIO258,Outros temas relacionados,resposta,N,
+259,TESTE259,FICTICIO259,Tentativa de feminicídio,resposta,N,
+260,TESTE260,FICTICIO260,Violência física e doméstica,comentário,N,
+261,TESTE261,FICTICIO261,Medida protetiva / monitoração eletrônica,comentário,N,
+262,TESTE262,FICTICIO262,Violência física e doméstica,comentário,X,
+263,TESTE263,FICTICIO263,Outros temas relacionados,resposta,N,
+264,TESTE264,FICTICIO264,Caso de repercussão nacional,resposta,N,
+265,TESTE265,FICTICIO265,Tentativa de feminicídio,comentário,N,
+266,TESTE266,FICTICIO266,Medida protetiva / monitoração eletrônica,comentário,N,
+267,TESTE267,FICTICIO267,Medida protetiva / monitoração eletrônica,comentário,N,
+268,TESTE268,FICTICIO268,Tentativa de feminicídio,comentário,N,
+269,TESTE269,FICTICIO269,Violência física e doméstica,comentário,N,N
+270,TESTE270,FICTICIO270,Outros temas relacionados,resposta,N,N
+271,TESTE271,FICTICIO271,Tentativa de feminicídio,comentário,X,X
+272,TESTE272,FICTICIO272,Violência física e doméstica,comentário,N,
+273,TESTE273,FICTICIO273,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+274,TESTE274,FICTICIO274,Caso de repercussão nacional,resposta,N,
+275,TESTE275,FICTICIO275,Caso de repercussão nacional,resposta,N,N
+276,TESTE276,FICTICIO276,Outros temas relacionados,comentário,N,
+277,TESTE277,FICTICIO277,Tentativa de feminicídio,comentário,N,
+278,TESTE278,FICTICIO278,Violência física e doméstica,resposta,N,N
+279,TESTE279,FICTICIO279,Caso de repercussão nacional,comentário,N,
+280,TESTE280,FICTICIO280,Tentativa de feminicídio,comentário,N,
+281,TESTE281,FICTICIO281,Violência física e doméstica,resposta,N,N
+282,TESTE282,FICTICIO282,Caso de repercussão nacional,comentário,N,
+283,TESTE283,FICTICIO283,Feminicídio por parceiro ou ex-parceiro,resposta,V,
+284,TESTE284,FICTICIO284,Violência física e doméstica,comentário,N,N
+285,TESTE285,FICTICIO285,Outros temas relacionados,resposta,N,
+286,TESTE286,FICTICIO286,Tentativa de feminicídio,resposta,N,
+287,TESTE287,FICTICIO287,Outros temas relacionados,comentário,X,
+288,TESTE288,FICTICIO288,Medida protetiva / monitoração eletrônica,resposta,K,
+289,TESTE289,FICTICIO289,Outros temas relacionados,resposta,N,
+290,TESTE290,FICTICIO290,Caso de repercussão nacional,comentário,N,
+291,TESTE291,FICTICIO291,Medida protetiva / monitoração eletrônica,resposta,N,
+292,TESTE292,FICTICIO292,Caso de repercussão nacional,comentário,N,
+293,TESTE293,FICTICIO293,Violência física e doméstica,comentário,N,
+294,TESTE294,FICTICIO294,Violência física e doméstica,resposta,X,
+295,TESTE295,FICTICIO295,Violência física e doméstica,comentário,N,N
+296,TESTE296,FICTICIO296,Outros temas relacionados,comentário,N,N
+297,TESTE297,FICTICIO297,Feminicídio por parceiro ou ex-parceiro,comentário,N,N
+298,TESTE298,FICTICIO298,Caso de repercussão nacional,comentário,N,
+299,TESTE299,FICTICIO299,Caso de repercussão nacional,comentário,N,N
+300,TESTE300,FICTICIO300,Medida protetiva / monitoração eletrônica,comentário,N,
+301,TESTE301,FICTICIO301,Caso de repercussão nacional,resposta,N,N
+302,TESTE302,FICTICIO302,Caso de repercussão nacional,comentário,N,N
+303,TESTE303,FICTICIO303,Outros temas relacionados,resposta,N,N
+304,TESTE304,FICTICIO304,Medida protetiva / monitoração eletrônica,resposta,V,
+305,TESTE305,FICTICIO305,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+306,TESTE306,FICTICIO306,Violência física e doméstica,comentário,N,
+307,TESTE307,FICTICIO307,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+308,TESTE308,FICTICIO308,Medida protetiva / monitoração eletrônica,comentário,N,
+309,TESTE309,FICTICIO309,Feminicídio por parceiro ou ex-parceiro,resposta,N,
+310,TESTE310,FICTICIO310,Medida protetiva / monitoração eletrônica,comentário,V,
+311,TESTE311,FICTICIO311,Violência física e doméstica,resposta,N,N
+312,TESTE312,FICTICIO312,Feminicídio por parceiro ou ex-parceiro,resposta,V,V
+313,TESTE313,FICTICIO313,Feminicídio por parceiro ou ex-parceiro,resposta,X,X
+314,TESTE314,FICTICIO314,Caso de repercussão nacional,comentário,N,N
+315,TESTE315,FICTICIO315,Tentativa de feminicídio,comentário,N,N
+316,TESTE316,FICTICIO316,Caso de repercussão nacional,comentário,V,
+317,TESTE317,FICTICIO317,Violência física e doméstica,resposta,N,
+318,TESTE318,FICTICIO318,Violência física e doméstica,resposta,N,N
+319,TESTE319,FICTICIO319,Caso de repercussão nacional,comentário,N,
+320,TESTE320,FICTICIO320,Feminicídio por parceiro ou ex-parceiro,resposta,K,
+321,TESTE321,FICTICIO321,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+322,TESTE322,FICTICIO322,Tentativa de feminicídio,comentário,N,
+323,TESTE323,FICTICIO323,Feminicídio por parceiro ou ex-parceiro,resposta,N,
+324,TESTE324,FICTICIO324,Outros temas relacionados,resposta,O,
+325,TESTE325,FICTICIO325,Medida protetiva / monitoração eletrônica,comentário,N,N
+326,TESTE326,FICTICIO326,Medida protetiva / monitoração eletrônica,comentário,X,
+327,TESTE327,FICTICIO327,Outros temas relacionados,resposta,X,X
+328,TESTE328,FICTICIO328,Feminicídio por parceiro ou ex-parceiro,resposta,N,
+329,TESTE329,FICTICIO329,Tentativa de feminicídio,comentário,N,
+330,TESTE330,FICTICIO330,Medida protetiva / monitoração eletrônica,comentário,N,
+331,TESTE331,FICTICIO331,Violência física e doméstica,comentário,N,
+332,TESTE332,FICTICIO332,Medida protetiva / monitoração eletrônica,resposta,N,
+333,TESTE333,FICTICIO333,Medida protetiva / monitoração eletrônica,comentário,N,
+334,TESTE334,FICTICIO334,Medida protetiva / monitoração eletrônica,resposta,K,
+335,TESTE335,FICTICIO335,Feminicídio por parceiro ou ex-parceiro,resposta,X,
+336,TESTE336,FICTICIO336,Outros temas relacionados,resposta,N,N
+337,TESTE337,FICTICIO337,Violência física e doméstica,resposta,N,
+338,TESTE338,FICTICIO338,Tentativa de feminicídio,comentário,N,
+339,TESTE339,FICTICIO339,Tentativa de feminicídio,resposta,N,
+340,TESTE340,FICTICIO340,Violência física e doméstica,comentário,V,
+341,TESTE341,FICTICIO341,Feminicídio por parceiro ou ex-parceiro,resposta,N,
+342,TESTE342,FICTICIO342,Feminicídio por parceiro ou ex-parceiro,resposta,N,
+343,TESTE343,FICTICIO343,Tentativa de feminicídio,comentário,N,N
+344,TESTE344,FICTICIO344,Medida protetiva / monitoração eletrônica,comentário,N,
+345,TESTE345,FICTICIO345,Caso de repercussão nacional,comentário,N,N
+346,TESTE346,FICTICIO346,Outros temas relacionados,resposta,N,N
+347,TESTE347,FICTICIO347,Tentativa de feminicídio,resposta,N,N
+348,TESTE348,FICTICIO348,Medida protetiva / monitoração eletrônica,comentário,N,
+349,TESTE349,FICTICIO349,Feminicídio por parceiro ou ex-parceiro,comentário,K,
+350,TESTE350,FICTICIO350,Caso de repercussão nacional,comentário,N,
+351,TESTE351,FICTICIO351,Tentativa de feminicídio,comentário,N,
+352,TESTE352,FICTICIO352,Outros temas relacionados,resposta,N,
+353,TESTE353,FICTICIO353,Caso de repercussão nacional,resposta,N,
+354,TESTE354,FICTICIO354,Caso de repercussão nacional,comentário,N,N
+355,TESTE355,FICTICIO355,Medida protetiva / monitoração eletrônica,resposta,N,
+356,TESTE356,FICTICIO356,Tentativa de feminicídio,comentário,N,
+357,TESTE357,FICTICIO357,Violência física e doméstica,comentário,N,
+358,TESTE358,FICTICIO358,Outros temas relacionados,comentário,N,
+359,TESTE359,FICTICIO359,Medida protetiva / monitoração eletrônica,resposta,N,
+360,TESTE360,FICTICIO360,Tentativa de feminicídio,comentário,N,
+361,TESTE361,FICTICIO361,Caso de repercussão nacional,resposta,C,
+362,TESTE362,FICTICIO362,Medida protetiva / monitoração eletrônica,comentário,N,
+363,TESTE363,FICTICIO363,Tentativa de feminicídio,comentário,N,
+364,TESTE364,FICTICIO364,Outros temas relacionados,comentário,N,
+365,TESTE365,FICTICIO365,Caso de repercussão nacional,comentário,N,
+366,TESTE366,FICTICIO366,Tentativa de feminicídio,comentário,C,
+367,TESTE367,FICTICIO367,Tentativa de feminicídio,resposta,N,
+368,TESTE368,FICTICIO368,Outros temas relacionados,comentário,N,N
+369,TESTE369,FICTICIO369,Violência física e doméstica,comentário,N,
+370,TESTE370,FICTICIO370,Tentativa de feminicídio,resposta,N,
+371,TESTE371,FICTICIO371,Violência física e doméstica,comentário,N,
+372,TESTE372,FICTICIO372,Tentativa de feminicídio,resposta,N,N
+373,TESTE373,FICTICIO373,Medida protetiva / monitoração eletrônica,resposta,N,N
+374,TESTE374,FICTICIO374,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+375,TESTE375,FICTICIO375,Caso de repercussão nacional,comentário,N,N
+376,TESTE376,FICTICIO376,Caso de repercussão nacional,comentário,N,
+377,TESTE377,FICTICIO377,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+378,TESTE378,FICTICIO378,Outros temas relacionados,comentário,A,
+379,TESTE379,FICTICIO379,Violência física e doméstica,resposta,N,
+380,TESTE380,FICTICIO380,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+381,TESTE381,FICTICIO381,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+382,TESTE382,FICTICIO382,Caso de repercussão nacional,resposta,N,
+383,TESTE383,FICTICIO383,Caso de repercussão nacional,comentário,N,
+384,TESTE384,FICTICIO384,Caso de repercussão nacional,resposta,N,
+385,TESTE385,FICTICIO385,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+386,TESTE386,FICTICIO386,Tentativa de feminicídio,comentário,X,
+387,TESTE387,FICTICIO387,Outros temas relacionados,resposta,N,
+388,TESTE388,FICTICIO388,Caso de repercussão nacional,resposta,N,
+389,TESTE389,FICTICIO389,Outros temas relacionados,resposta,N,
+390,TESTE390,FICTICIO390,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+391,TESTE391,FICTICIO391,Medida protetiva / monitoração eletrônica,resposta,N,
+392,TESTE392,FICTICIO392,Tentativa de feminicídio,resposta,N,
+393,TESTE393,FICTICIO393,Tentativa de feminicídio,resposta,N,
+394,TESTE394,FICTICIO394,Tentativa de feminicídio,comentário,N,
+395,TESTE395,FICTICIO395,Violência física e doméstica,resposta,N,
+396,TESTE396,FICTICIO396,Caso de repercussão nacional,resposta,N,N
+397,TESTE397,FICTICIO397,Tentativa de feminicídio,resposta,V,
+398,TESTE398,FICTICIO398,Outros temas relacionados,resposta,V,
+399,TESTE399,FICTICIO399,Feminicídio por parceiro ou ex-parceiro,comentário,C,C
+400,TESTE400,FICTICIO400,Feminicídio por parceiro ou ex-parceiro,comentário,X,
+401,TESTE401,FICTICIO401,Feminicídio por parceiro ou ex-parceiro,resposta,C,
+402,TESTE402,FICTICIO402,Tentativa de feminicídio,comentário,N,N
+403,TESTE403,FICTICIO403,Feminicídio por parceiro ou ex-parceiro,comentário,X,X
+404,TESTE404,FICTICIO404,Feminicídio por parceiro ou ex-parceiro,comentário,N,N
+405,TESTE405,FICTICIO405,Medida protetiva / monitoração eletrônica,comentário,N,N
+406,TESTE406,FICTICIO406,Feminicídio por parceiro ou ex-parceiro,resposta,N,
+407,TESTE407,FICTICIO407,Caso de repercussão nacional,comentário,N,
+408,TESTE408,FICTICIO408,Caso de repercussão nacional,comentário,N,
+409,TESTE409,FICTICIO409,Tentativa de feminicídio,resposta,N,N
+410,TESTE410,FICTICIO410,Tentativa de feminicídio,comentário,N,
+411,TESTE411,FICTICIO411,Outros temas relacionados,resposta,N,
+412,TESTE412,FICTICIO412,Caso de repercussão nacional,resposta,C,C
+413,TESTE413,FICTICIO413,Tentativa de feminicídio,resposta,N,N
+414,TESTE414,FICTICIO414,Medida protetiva / monitoração eletrônica,resposta,N,
+415,TESTE415,FICTICIO415,Feminicídio por parceiro ou ex-parceiro,comentário,K,
+416,TESTE416,FICTICIO416,Outros temas relacionados,comentário,N,
+417,TESTE417,FICTICIO417,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+418,TESTE418,FICTICIO418,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+419,TESTE419,FICTICIO419,Feminicídio por parceiro ou ex-parceiro,resposta,N,
+420,TESTE420,FICTICIO420,Tentativa de feminicídio,comentário,N,
+421,TESTE421,FICTICIO421,Violência física e doméstica,comentário,N,
+422,TESTE422,FICTICIO422,Violência física e doméstica,resposta,N,
+423,TESTE423,FICTICIO423,Medida protetiva / monitoração eletrônica,comentário,N,
+424,TESTE424,FICTICIO424,Medida protetiva / monitoração eletrônica,resposta,N,
+425,TESTE425,FICTICIO425,Medida protetiva / monitoração eletrônica,resposta,N,
+426,TESTE426,FICTICIO426,Outros temas relacionados,comentário,N,
+427,TESTE427,FICTICIO427,Tentativa de feminicídio,comentário,N,
+428,TESTE428,FICTICIO428,Violência física e doméstica,comentário,C,
+429,TESTE429,FICTICIO429,Violência física e doméstica,resposta,N,
+430,TESTE430,FICTICIO430,Caso de repercussão nacional,resposta,N,N
+431,TESTE431,FICTICIO431,Tentativa de feminicídio,resposta,X,
+432,TESTE432,FICTICIO432,Tentativa de feminicídio,resposta,N,N
+433,TESTE433,FICTICIO433,Violência física e doméstica,resposta,N,N
+434,TESTE434,FICTICIO434,Caso de repercussão nacional,comentário,N,N
+435,TESTE435,FICTICIO435,Violência física e doméstica,comentário,N,
+436,TESTE436,FICTICIO436,Feminicídio por parceiro ou ex-parceiro,resposta,N,
+437,TESTE437,FICTICIO437,Outros temas relacionados,comentário,N,
+438,TESTE438,FICTICIO438,Violência física e doméstica,resposta,N,
+439,TESTE439,FICTICIO439,Caso de repercussão nacional,resposta,N,
+440,TESTE440,FICTICIO440,Caso de repercussão nacional,resposta,N,
+441,TESTE441,FICTICIO441,Feminicídio por parceiro ou ex-parceiro,comentário,K,
+442,TESTE442,FICTICIO442,Medida protetiva / monitoração eletrônica,comentário,N,
+443,TESTE443,FICTICIO443,Violência física e doméstica,comentário,N,
+444,TESTE444,FICTICIO444,Feminicídio por parceiro ou ex-parceiro,resposta,N,N
+445,TESTE445,FICTICIO445,Tentativa de feminicídio,comentário,N,
+446,TESTE446,FICTICIO446,Tentativa de feminicídio,comentário,N,
+447,TESTE447,FICTICIO447,Outros temas relacionados,resposta,O,
+448,TESTE448,FICTICIO448,Medida protetiva / monitoração eletrônica,comentário,N,
+449,TESTE449,FICTICIO449,Caso de repercussão nacional,comentário,N,
+450,TESTE450,FICTICIO450,Outros temas relacionados,comentário,N,
+451,TESTE451,FICTICIO451,Medida protetiva / monitoração eletrônica,resposta,N,
+452,TESTE452,FICTICIO452,Outros temas relacionados,resposta,X,
+453,TESTE453,FICTICIO453,Violência física e doméstica,resposta,N,N
+454,TESTE454,FICTICIO454,Medida protetiva / monitoração eletrônica,comentário,K,K
+455,TESTE455,FICTICIO455,Feminicídio por parceiro ou ex-parceiro,resposta,N,
+456,TESTE456,FICTICIO456,Outros temas relacionados,resposta,N,
+457,TESTE457,FICTICIO457,Tentativa de feminicídio,resposta,N,
+458,TESTE458,FICTICIO458,Feminicídio por parceiro ou ex-parceiro,resposta,N,N
+459,TESTE459,FICTICIO459,Feminicídio por parceiro ou ex-parceiro,comentário,N,
+460,TESTE460,FICTICIO460,Caso de repercussão nacional,comentário,N,
+461,TESTE461,FICTICIO461,Medida protetiva / monitoração eletrônica,comentário,N,
+462,TESTE462,FICTICIO462,Tentativa de feminicídio,comentário,N,N
+463,TESTE463,FICTICIO463,Feminicídio por parceiro ou ex-parceiro,resposta,C,C
+464,TESTE464,FICTICIO464,Feminicídio por parceiro ou ex-parceiro,comentário,X,
+465,TESTE465,FICTICIO465,Violência física e doméstica,comentário,X,
+466,TESTE466,FICTICIO466,Tentativa de feminicídio,comentário,N,
+467,TESTE467,FICTICIO467,Feminicídio por parceiro ou ex-parceiro,resposta,K,
+468,TESTE468,FICTICIO468,Tentativa de feminicídio,comentário,N,
+469,TESTE469,FICTICIO469,Caso de repercussão nacional,comentário,N,
+470,TESTE470,FICTICIO470,Outros temas relacionados,comentário,N,
+471,TESTE471,FICTICIO471,Tentativa de feminicídio,comentário,X,
+472,TESTE472,FICTICIO472,Tentativa de feminicídio,comentário,N,N
+473,TESTE473,FICTICIO473,Violência física e doméstica,resposta,N,
+474,TESTE474,FICTICIO474,Tentativa de feminicídio,resposta,N,
+475,TESTE475,FICTICIO475,Feminicídio por parceiro ou ex-parceiro,resposta,N,N
+476,TESTE476,FICTICIO476,Tentativa de feminicídio,comentário,N,
+477,TESTE477,FICTICIO477,Outros temas relacionados,resposta,C,
+478,TESTE478,FICTICIO478,Outros temas relacionados,resposta,N,
+479,TESTE479,FICTICIO479,Medida protetiva / monitoração eletrônica,comentário,N,
+480,TESTE480,FICTICIO480,Caso de repercussão nacional,comentário,X,

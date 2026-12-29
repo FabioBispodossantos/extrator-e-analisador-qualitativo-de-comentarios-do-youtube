@@ -1,6 +1,36 @@
-# Extrator e Analisador Qualitativo de Comentários do YouTube
+# Vozes · Extrator e Analisador Qualitativo de Comentários do YouTube
 
-Fábio Bispo dos Santos · versão experimental 0.4.0
+[![Downloads de arquivos](https://img.shields.io/github/downloads/FabioBispodossantos/extrator-e-analisador-qualitativo-de-comentarios-do-youtube/total?label=Downloads)](https://github.com/FabioBispodossantos/extrator-e-analisador-qualitativo-de-comentarios-do-youtube/releases)
+![Estrelas](https://img.shields.io/github/stars/FabioBispodossantos/extrator-e-analisador-qualitativo-de-comentarios-do-youtube?label=Estrelas)
+![Forks](https://img.shields.io/github/forks/FabioBispodossantos/extrator-e-analisador-qualitativo-de-comentarios-do-youtube?label=Forks)
+[![Versão](https://img.shields.io/github/v/release/FabioBispodossantos/extrator-e-analisador-qualitativo-de-comentarios-do-youtube?label=Vers%C3%A3o)](https://github.com/FabioBispodossantos/extrator-e-analisador-qualitativo-de-comentarios-do-youtube/releases/latest)
+![Último commit](https://img.shields.io/github/last-commit/FabioBispodossantos/extrator-e-analisador-qualitativo-de-comentarios-do-youtube?label=Atualiza%C3%A7%C3%A3o)
+[![Licença](https://img.shields.io/badge/Licen%C3%A7a-EUPL--1.2-087064)](LICENSE)
+
+**[Baixar o Vozes](https://github.com/FabioBispodossantos/extrator-e-analisador-qualitativo-de-comentarios-do-youtube/releases/latest)** · [Como citar](CITATION.cff) · DOI do Vozes ainda não atribuído.
+
+O contador soma downloads de arquivos anexados às versões. Uma pessoa pode baixar vários arquivos. Os indicadores têm atualização periódica.
+
+## Vozes 0.7.0
+
+O Vozes reúne coleta de comentários públicos do YouTube, leitura de conversas, nuvem de palavras, codificação temática e análise de concordância entre avaliadores. Esta versão permite filtrar comentários por período e comparar curtidas. A estimativa opcional de avaliações negativas de vídeos vem de um serviço externo e deve ser identificada como estimativa.
+
+### Qual arquivo baixar?
+
+- **Vozes-0.7.0.html** abre no navegador. Use uma base local ou explore o exemplo fictício.
+- **Vozes-Local-Windows-0.7.0.zip** contém o servidor local. Extraia a pasta inteira e abra Iniciar.cmd.
+- **Vozes-Setup-0.7.0.exe** instala o aplicativo em Windows x64. O instalador não tem assinatura digital de fornecedor.
+- **Vozes-Fonte-0.7.0.zip** inclui código, licença, créditos e testes com identificadores fictícios.
+
+A coleta online exige uma chave própria da YouTube Data API v3. Não compartilhe sua chave nem publique projetos brutos. Confira as somas SHA-256 no arquivo de verificação.
+
+### Autoria e referências
+
+Fábio Bispo dos Santos · [ORCID](https://orcid.org/0009-0002-4879-0876) · EUPL-1.2.
+
+O [labiia_quali](https://cardososampaio.github.io/labiia_quali/), desenvolvido pelo professor **Rafael Cardoso Sampaio**, serviu de referência para a arquitetura desktop com Tauri, Rust e React e para a escolha do CSV como formato de intercâmbio. O Vozes realiza suas análises de forma independente. A importação no labiia_quali deve ser conferida pelo pesquisador.
+
+SAMPAIO, Rafael Cardoso. *labiia_quali*. Software. [DOI do labiia_quali](https://doi.org/10.5281/zenodo.24987273) · [Código-fonte](https://github.com/cardososampaio/labiia_quali_magnolia).
 
 ## Teste no Windows
 
@@ -9,7 +39,7 @@ Extraia todo o ZIP. Para testar sem instalação, abra public/Inicio.html no Chr
 1. Na tela inicial Vozes, clique em “Abrir exemplo” ou cole comentários e clique em “Analisar textos”. CSV, TXT, TSV e JSON funcionam sem chave. Experimente uma busca, registre um código e escreva uma nota.
 2. Salve o projeto JSON e confira o arquivo em Downloads antes de fechar. Para retomar, abra o JSON em Escolher arquivo. Salve cada etapa separadamente. A análise guarda as mensagens normalizadas e anotações. Mantenha o projeto original para preservar todos os campos e filtros.
 3. Em Coleta online, para coleta automática, informe sua própria chave da YouTube Data API v3 na ferramenta em uso. Evite lembrar a chave em computador compartilhado. Pesquise, selecione vídeos e envie os selecionados ao extrator. Confira os links antes de extrair. Os links substituem a lista anterior. A chave não é transferida entre abas.
-4. Cada envio à análise substitui o conjunto anterior. A busca mostra conversas completas e não limita o CSV. O CSV usa UTF-8, ponto e vírgula e cabeçalhos. No labiia_quali, selecione Texto como conteúdo e confira ID e Responde a como metadados. A importação nesse software ainda precisa ser testada.
+4. Cada envio à análise substitui o conjunto anterior. A busca preserva o contexto das conversas. Selecione o recorte desejado antes de exportar. O CSV usa UTF-8, ponto e vírgula e cabeçalhos. No labiia_quali, selecione Texto como conteúdo e confira ID e Responde a como metadados. A importação nesse software ainda precisa ser testada.
 
 ## Uso e privacidade
 
@@ -25,7 +55,7 @@ A interface desktop usa React e TypeScript dentro do Tauri 2 com inicialização
 
 O conjunto integrado é oferecido sob EUPL-1.2, sem garantia, conforme LICENSE. Os componentes originais de https://github.com/FabioBispodossantos/extrator-comentarios-youtube e https://github.com/FabioBispodossantos/pesquisa-reportagens-youtube mantêm os avisos MIT anexos. Alterações incluem comunicação entre abas, normalização e codificação manual. Referência arquitetural independente em https://github.com/cardososampaio/labiia_quali_magnolia. Sem afiliação ao projeto ou ao YouTube.
 
-SANTOS, Fábio Bispo dos. Extrator e Analisador Qualitativo de Comentários do YouTube. Versão 0.4.0. Software, 2026. Consulte CITATION.cff. Não há DOI ou registro oficial atribuído neste pacote.
+SANTOS, Fábio Bispo dos. Extrator e Analisador Qualitativo de Comentários do YouTube. Versão 0.7.0. Software, 2026. Consulte CITATION.cff. Não há DOI ou registro oficial atribuído neste pacote.
 
 ## Guia visual da chave
 
@@ -36,4 +66,25 @@ Abra Coleta online e escolha Como criar a chave. O vídeo local tem sete etapas,
 Consulte servidor/LEIA-ME.txt. Em desenvolvimento, use Node 24, rode npm test e node servidor/teste.cjs. Injete YOUTUBE_API_KEY apenas no ambiente do processo e inicie node servidor/voz.cjs. Não grave a credencial nos arquivos. Para a distribuição Windows, a automação empacota o runtime e o iniciador DPAPI separadamente do aplicativo. Esta versão opera apenas em loopback. O servidor limita o conjunto de chamadas do processo, sem sincronizar o saldo remoto do Google.
 
 ## Frequências e exportação
-A versão 0.4.0 inclui contagem local por mensagem, bigramas, trigramas e nuvem em PNG. A lista de exclusão fica em public/lex.js. Abra servidor/LEIA-ME.txt para detalhes. Os pacotes locais não compartilham credenciais, projetos ou cotas entre máquinas. A cota Google continua vinculada ao projeto de origem.
+Desde a versão 0.4.0, o Vozes inclui contagem local por mensagem, bigramas, trigramas e nuvem em PNG. A lista de exclusão fica em public/lex.js. Abra servidor/LEIA-ME.txt para detalhes. Os pacotes locais não compartilham credenciais, projetos ou cotas entre máquinas. A cota Google continua vinculada ao projeto de origem.
+
+## Análise de conteúdo
+A versão 0.5.0 acrescenta, em Minha análise, seis etapas: livro de códigos, dicionário, amostra, codificação, concordância e resultados. O modelo inicial reproduz o livro e o dicionário do repositório feminicidio-youtube-2006-2026 (public/livro.js). Qualquer outro tema pode partir de um livro em branco.
+
+- Expressões do dicionário: uma por linha. Texto simples aceita `*`. Entre barras, `/.../`, é expressão regular aplicada ao texto sem acentos e em minúsculas.
+- Amostra aleatória estratificada com semente. A mesma base e a mesma semente geram a mesma amostra. O sorteio não reproduz o do pandas: para usar a amostra do artigo, importe seu CSV original. A amostra de testes foi reordenada e usa identificadores fictícios.
+- Segundo avaliador: gere a folha às cegas, que sai sem perfis e sem códigos, e importe o CSV devolvido. O programa calcula concordância, κ de Cohen e divergências.
+- Estatística: IC95% de Wilson, qui-quadrado de Pearson sem correção de continuidade, proporção ponderada por estrato com correção de população finita.
+- Exportação em Excel, figura em PNG e rascunho do texto do método. O projeto salvo guarda tudo.
+
+Testes: `node teste-conteudo.cjs` confere o motor com os resultados publicados. `node interface-conteudo.cjs` percorre as telas no Edge (requer playwright-core).
+
+## Emoções (0.6.0)
+A etapa 4 também codifica emoção predominante, polaridade, ironia, ambiguidade, gíria, subcategoria e justificativa. Modelos: Ekman, Plutchik e GoEmotions, cada um com neutro e indeterminado. A etapa 3 faz a triagem. A etapa 7 traz frequências, cruzamento entre tema e emoção, itens para revisão humana e síntese. A etapa 5 calcula κ também para emoção, polaridade e ironia.
+
+O programa não classifica emoções sozinho nem envia dados. Ele gera um roteiro por lotes para colar em um assistente de IA e valida a resposta: recusa códigos fora do livro e separa citações que não estão no texto. Não há dicionário de emoções para a base inteira, porque nenhum foi validado para este corpus.
+
+## Período e curtidas (0.7.0)
+A busca da tela inicial funciona com chave própria, sem o servidor. O período da coleta avançada também filtra a lista já encontrada. Em Minha análise, “Período dos comentários” restringe toda a análise, e o projeto salvo guarda a base completa e o período escolhido.
+
+“Curtidas e não gostei” mostra as curtidas de vídeos e comentários. A API não informa “não gostei” a terceiros (https://developers.google.com/youtube/v3/revision_history). A estimativa opcional vem de Return YouTube Dislike (https://returnyoutubedislike.com), que recebe só os IDs dos vídeos. Comentários não têm esse número: use a polaridade codificada.
