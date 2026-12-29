@@ -1,6 +1,6 @@
 # Extrator e Analisador Qualitativo de Comentários do YouTube
 
-Fábio Bispo dos Santos · versão experimental 0.3.0
+Fábio Bispo dos Santos · versão experimental 0.4.0
 
 ## Teste no Windows
 
@@ -25,7 +25,7 @@ A interface desktop usa React e TypeScript dentro do Tauri 2 com inicialização
 
 O conjunto integrado é oferecido sob EUPL-1.2, sem garantia, conforme LICENSE. Os componentes originais de https://github.com/FabioBispodossantos/extrator-comentarios-youtube e https://github.com/FabioBispodossantos/pesquisa-reportagens-youtube mantêm os avisos MIT anexos. Alterações incluem comunicação entre abas, normalização e codificação manual. Referência arquitetural independente em https://github.com/cardososampaio/labiia_quali_magnolia. Sem afiliação ao projeto ou ao YouTube.
 
-SANTOS, Fábio Bispo dos. Extrator e Analisador Qualitativo de Comentários do YouTube. Versão 0.3.0. Software, 2026. Consulte CITATION.cff. Não há DOI ou registro oficial atribuído neste pacote.
+SANTOS, Fábio Bispo dos. Extrator e Analisador Qualitativo de Comentários do YouTube. Versão 0.4.0. Software, 2026. Consulte CITATION.cff. Não há DOI ou registro oficial atribuído neste pacote.
 
 ## Guia visual da chave
 
@@ -34,3 +34,6 @@ Abra Coleta online e escolha Como criar a chave. O vídeo local tem sete etapas,
 ## Servidor local de teste
 
 Consulte servidor/LEIA-ME.txt. Em desenvolvimento, use Node 24, rode npm test e node servidor/teste.cjs. Injete YOUTUBE_API_KEY apenas no ambiente do processo e inicie node servidor/voz.cjs. Não grave a credencial nos arquivos. Para a distribuição Windows, a automação empacota o runtime e o iniciador DPAPI separadamente do aplicativo. Esta versão opera apenas em loopback. O servidor limita o conjunto de chamadas do processo, sem sincronizar o saldo remoto do Google.
+
+## Frequências e exportação
+A versão 0.4.0 inclui contagem local por mensagem, bigramas, trigramas e nuvem em PNG. A lista de exclusão fica em public/lex.js. Abra servidor/LEIA-ME.txt para detalhes. Os pacotes locais não compartilham credenciais, projetos ou cotas entre máquinas. A cota Google continua vinculada ao projeto de origem.

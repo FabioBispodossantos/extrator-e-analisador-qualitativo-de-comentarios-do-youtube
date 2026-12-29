@@ -1,4 +1,7 @@
-VOZES 0.3.0 | Teste local para Windows x64
+VOZES 0.4.0 | Teste local para Windows x64
+
+Para analisar sem chave e sem iniciar o servidor, abra Inicio.html.
+Para coleta, cada usuário configura a própria chave no seu computador.
 
 1. Extraia a pasta inteira. Não abra o CMD diretamente de dentro do ZIP.
 2. Abra Iniciar.cmd. Na primeira vez, cole a chave da YouTube Data API v3
@@ -33,3 +36,12 @@ Para pesquisa em outros computadores, será necessária uma instalação
 central com autenticação e HTTPS. Este pacote serve somente para teste local.
 Use uma conta Windows confiável e uma chave restrita à YouTube Data API v3.
 O servidor usa Node.js, distribuído com a licença anexa.
+
+Em Minha análise, clique em Nuvem de palavras e frequências. Escolha a base
+completa ou as conversas da busca. O recorte inclui o contexto e as respostas.
+O ranking permite comparar ocorrências e quantidade de mensagens distintas.
+A tabela exibe até 100 termos, e os arquivos de frequência incluem todos.
+A nuvem é ilustrativa, limitada a 70 termos. Salve-a em PNG. Clique no termo
+para ler até 10 trechos. A unidade de análise é uma mensagem, incluindo respostas.
+As expressões ignoram pontuação e não atravessam mensagens. A lista de palavras
+comuns só se aplica a palavras individuais. Registre os filtros usados na pesquisa.

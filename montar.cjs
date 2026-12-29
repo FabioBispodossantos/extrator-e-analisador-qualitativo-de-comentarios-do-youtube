@@ -11,5 +11,5 @@ const frames=['pesquisa','extrator'].map((n,i)=>{
  return 'frames['+i+'].srcdoc='+JSON.stringify(s).replaceAll('<','\\u003c')+';'
 })
 function check(s){for(const [,js]of s.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(js)}
-const html=inline(read('studio.html')).replace('VIDEO_DATA','data:video/mp4;base64,'+fs.readFileSync('public/tutorial.mp4').toString('base64')).replace('GUIDE_STEPS',()=>JSON.stringify(require('./tutorial.cjs'))).replace('/*BUSCA*/',()=>read('coleta.js')).replace('/*FRAMES*/',()=>frames.join('\n'));check(html)
+const html=inline(read('studio.html')).replace('VIDEO_DATA','data:video/mp4;base64,'+fs.readFileSync('public/tutorial.mp4').toString('base64')).replace('GUIDE_STEPS',()=>JSON.stringify(require('./tutorial.cjs'))).replace('/*LEX*/',()=>read('lex.js')+'\n'+read('analise.js')).replace('/*BUSCA*/',()=>read('coleta.js')).replace('/*FRAMES*/',()=>frames.join('\n'));check(html)
 fs.writeFileSync('public/Inicio.html',html)

@@ -33,7 +33,7 @@
 <div role=alert id=err></div>
 <div class="panel sample"><div><b>Primeira vez por aqui?</b><small>Explore um debate fictício sobre educação digital com comentários e respostas.</small></div><button id=demo>Abrir exemplo →</button></div>
 <details><summary>Como organizar a planilha e usar o labiia_quali</summary><p>Para CSV ou TSV, nomeie a coluna dos comentários como Texto. Para preservar as conversas, use também ID, Responde a e ID do vídeo. No Excel, você pode copiar a tabela com a primeira linha e colar acima. Em Minha análise, use “CSV para labiia_quali” e importe o arquivo no outro programa, escolhendo Texto como conteúdo.</p></details>
-<p class=note>Processamento local · Fábio Bispo dos Santos · Teste privado 0.3.0<br>A busca usa o servidor local do Vozes. A opção avançada mantém a coleta com chave própria.</p></section>
+<p class=note>Neste computador · Fábio Bispo dos Santos · Teste privado 0.4.0<br>Para pesquisar, execute Iniciar.cmd neste computador. Para analisar arquivos, basta abrir Inicio.html. A opção avançada mantém a coleta com chave própria.</p></section>
 <dialog id=options><h2>Coleta online</h2><p>Modo avançado com chave própria. Para usar o servidor, volte à busca da tela inicial. Se já tem os dados, volte ao início e use a análise local.</p><div class=row><button id=searchOnline class=primary>Buscar vídeos</button><button id=linksOnline>Usar links</button><button id=tutorial>▶ Como criar a chave · 1 min 03 s</button><button id=back>Voltar</button></div></dialog>
 <dialog id="lesson" aria-labelledby="lessonName" style="width:900px;max-width:96vw;max-height:94vh;padding:16px">
 <div class="row" style="justify-content:space-between;margin-bottom:10px"><b id="lessonName">Como criar a chave do YouTube</b><button id="closeLesson">Fechar ×</button></div>
@@ -44,8 +44,35 @@
 </dialog>
 <iframe hidden title="Pesquisa de reportagens"></iframe><iframe hidden title="Extrator"></iframe>
 <main hidden><div class=tag>Minha análise</div><h1 id=name></h1><div id=stats></div><details id=method hidden><summary>Como os dados foram coletados</summary><div style="white-space:pre-wrap;overflow-wrap:anywhere" id=report></div></details>
-<div class=row><button class=primary id=save>Salvar projeto</button><button id=csv>CSV para labiia_quali</button><button id=newFile>Outro arquivo</button></div>
-<small>O JSON mantém os dados originais da análise. O CSV inclui toda a base e usa pseudônimos. Revise textos e notas antes de compartilhar.</small>
+<style>
+#lex{margin:18px 0;background:#fff;border:1px solid #d4e1e3;padding:16px;border-radius:14px}
+#lex summary{font-size:18px;font-weight:650}#lex table{border-collapse:collapse;width:100%;font-size:14px}
+#lex td,#lex th{text-align:right;padding:8px;border-bottom:1px solid #edf1f2}
+#lex td:first-child,#lex th:first-child{text-align:left;overflow-wrap:anywhere}
+#lex th{position:sticky;top:0;background:#edf5f4;color:#17475a}
+#lex select,#scope{padding:9px;border:1px solid #cad9df;border-radius:8px;background:white;font:inherit}
+#lex canvas{width:100%;height:auto;display:block}#lex .row{margin:12px 0}
+#freqBody button{background:transparent;border:none;text-align:left;padding:0;overflow-wrap:anywhere}
+#freqBody button:hover{text-decoration:underline}
+#lexview>div{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center}
+@media(max-width:840px){#lexview>div{display:block}}
+</style>
+<div class=row><button class=primary id=save>Salvar projeto</button><button id=newFile>Outro arquivo</button></div>
+<p><small>O projeto JSON contém textos, identificadores e notas. Guarde-o em local seguro.</small></p>
+<div class=row><b>Exportar comentários</b><select id=scope aria-label="Conjunto de dados"><option value=all>Base completa</option><option value=hits>Conversas da busca</option></select>
+<button id=xls>Excel</button><button id=csv>CSV para labiia_quali</button><button id=txt>TXT</button></div>
+<small>O recorte escolhido vale para a exportação e a análise de palavras, inclusive respostas. Os arquivos usam pseudônimos por exportação. Revise textos e notas antes de divulgar.</small>
+<details id=lex><summary>Nuvem de palavras e frequências</summary>
+<div class=row><select aria-label="Unidade de análise" id=ngram><option value=1>Palavras</option><option value=2>Expressões de 2 palavras</option><option value=3>Expressões de 3 palavras</option></select>
+<label><input type=checkbox id=omit checked> Remover palavras comuns</label>
+<input id=ignore placeholder="Excluir termos, ex. vídeo, canal" aria-label="Palavras a excluir" style="flex:1;min-width:185px">
+<button class=primary id=calculate>Atualizar análise</button></div>
+<small>Contagem apenas no texto. Mantém acentos e negações, ignora maiúsculas, números, links e menções. Expressões usam palavras consecutivas da mesma mensagem, mantendo artigos e preposições.</small>
+<p id=summary role=status></p>
+<section id=lexview hidden><div><section><canvas id=cloud width=1600 height=1000 aria-label="Nuvem dos termos com mais ocorrências"></canvas><small id=cloudnote></small></section>
+<section style="min-width:0"><div style="overflow:auto;max-height:360px"><table><thead><tr><th>Termo</th><th>Ocorrências</th><th>Mensagens</th><th>%¹</th></tr></thead><tbody id=freqBody></tbody></table></div><small>¹ Percentual de mensagens que contêm o termo. Clique em um termo para ver os trechos.</small></section></div>
+<div class=row><button id=png>Salvar nuvem PNG</button><button id=rankcsv>Ranking completo CSV</button><button id=rankxls>Ranking Excel</button></div>
+<div id=examples></div></section></details>
 <header><input id=query placeholder="Buscar termo, código, nota ou vídeo" aria-label="Busca"><button id=clear>Limpar</button><button id=prev>Anterior</button><span id=page></span><button id=next>Próxima</button></header>
 <div id=match></div><div id=pills></div><div id=cards></div></main>
 <script src="nucleo.js"></script><script src="model.js"></script>
@@ -135,7 +162,7 @@ function loadRows(rows,title='Coleta do YouTube',metadata=null){
  try{const next=corpus(rows);if(!next.rows.length)return alert('Nenhum comentário disponível.')
  if(dirty&&!confirm('Substituir anotações não salvas?'))return
  method=metadata;el('method').hidden=!method;el('report').textContent=method?JSON.stringify(method,null,2):''
- db=next;dirty=false;el('name').textContent=title;el('resume').disabled=false;codes();el('query').value='';filter();show(2)}catch(e){alert(e.message)}
+ invalidate();el('lex').open=false;el('scope').value='all';db=next;dirty=false;el('name').textContent=title;el('resume').disabled=false;codes();el('query').value='';filter();show(2)}catch(e){alert(e.message)}
 }
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
 window.addEventListener('message',e=>{
@@ -146,7 +173,7 @@ window.addEventListener('message',e=>{
  if(e.data?.kind==='rows')loadRows(e.data.rows)
 })
 const normal=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-function filter(){offset=0;const q=normal(el('query').value.trim())
+function filter(){if(el('scope').value==='hits')invalidate();offset=0;const q=normal(el('query').value.trim())
  let count=0
  hits=[]
  for(const group of db.groups.values()){
@@ -180,13 +207,9 @@ function draw(){
  ;['codigo','memo'].forEach((k,i)=>{let w=a.children[i+2];w.value=c[k];w.oninput=()=>{c[k]=w.value;dirty=true}})
  a.children[2].onchange=codes;el('cards').append(a)})}
 el('query').oninput=filter;el('prev').onclick=()=>{offset-=30;draw()};el('next').onclick=()=>{offset+=30;draw()}
-function download(name,s){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:name.endsWith('csv')?'text/csv':'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+function download(name,s){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:({txt:'text/plain',csv:'text/csv',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',png:'image/png'})[name.split('.').pop()]||'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 el('save').onclick=()=>{if(db.rows.length){download('analise.json',JSON.stringify({versao:2,metodo:method,comentarios:db.rows}));dirty=false}}
-el('csv').onclick=()=>{
- if(!db.rows.length)return
- const base=db.rows.map(c=>({...c,id:JSON.stringify([c.videoId,c.id]),idPai:c.idPai?JSON.stringify([c.videoId,c.idPai]):''}))
- const rows=PesquisaYT.pseudonimizar(base).map((c,i)=>({...c,codigo:base[i].codigo,memo:base[i].memo,orfao:!!base[i].idPai&&!c.idPai}))
- download('corpus.csv',PesquisaYT.csv(rows,[['videoId','Vídeo'],['id','ID'],['idPai','Responde a'],['orfao','Sem origem'],['autor','Participante'],['texto','Texto'],['publicado','Publicado'],['codigo','Código'],['memo','Nota']]))}
+/*LEX*/
 filter()
 /*BUSCA*/
 /*FRAMES*/
